@@ -15,18 +15,18 @@ Ontology for Neuro-Tracking: a personal neuro/cognitive research notebook. Two a
 
 | Type | Id prefix | Is… | Count |
 |---|---|---|---|
-| **Note** | `note:` | A page in the garden — a paper summary, a symptom log, a session note, an index. The only type that owns prose on the site. | 51 |
+| **Note** | `note:` | A page in the garden — a paper summary, a symptom log, a session note, an index. The only type that owns prose on the site. | 52 |
 | **Session** | `session:` | A dated event in the case: a self-administered test, a therapy conversation, a clinical appointment, a deliberate journalling pass. The unit of 'what we did and when'. | 1 |
 | **Symptom** | `symptom:` | An experienced pattern being tracked — described phenomenologically, not diagnostically. | 3 |
 | **Instrument** | `instrument:` | A measurement tool: a screener, a questionnaire, a cognitive task, a lab panel, a wearable metric. | 12 |
 | **Finding** | `finding:` | A concrete result produced by a Session — a score, a clinician's observation, a lab value. Facts about the case, distinct from what they might mean. | 3 |
-| **Intervention** | `intervention:` | Something deliberately changed and tracked over time: medication, sleep protocol, therapy, exercise, caffeine, environment. | 6 |
+| **Intervention** | `intervention:` | Something deliberately changed and tracked over time: medication, sleep protocol, therapy, exercise, caffeine, environment. | 7 |
 | **Mechanism** | `mechanism:` | A named cognitive/neural construct the notebook reuses: response inhibition, statistical learning, mind-wandering, executive function. | 27 |
-| **Hypothesis** | `hypothesis:` | A load-bearing assertion the notebook is trying to defend or falsify. Never a diagnosis — always something that can be pressure-tested. | 87 |
+| **Hypothesis** | `hypothesis:` | A load-bearing assertion the notebook is trying to defend or falsify. Never a diagnosis — always something that can be pressure-tested. | 92 |
 | **Question** | `question:` | An open problem the notebook is working on; can gate a Note, a Hypothesis, or a next Session. | 5 |
-| **Paper** | `paper:` | An external work cited: journal article, preprint, book, clinical guideline. | 155 |
-| **Author** | `author:` | Who produced a Paper. | 137 |
-| **Tension** | `tension:` | A competing-explanation or trade-off held open on purpose — e.g. ADHD vs. anxiety as the source of the same symptom. Reified so it cannot quietly resolve itself. | 17 |
+| **Paper** | `paper:` | An external work cited: journal article, preprint, book, clinical guideline. | 165 |
+| **Author** | `author:` | Who produced a Paper. | 147 |
+| **Tension** | `tension:` | A competing-explanation or trade-off held open on purpose — e.g. ADHD vs. anxiety as the source of the same symptom. Reified so it cannot quietly resolve itself. | 18 |
 | **Status** | `status:` | Lifecycle status (a hub-transit type: reachable but never traversed through). | 9 |
 
 ## Predicates
@@ -39,10 +39,10 @@ _Where a thing sits: containment, coverage, what measures what._
 
 | Predicate | Shape | Means | Count |
 |---|---|---|---|
-| `partOf` | Note → Note | Note belongs to a parent Note (section index). | 50 |
-| `covers` | Note → Symptom \| Finding \| Session \| Instrument \| Intervention \| Mechanism \| Hypothesis \| Question \| Tension | This note is where the thing is written up. | 111 |
+| `partOf` | Note → Note | Note belongs to a parent Note (section index). | 51 |
+| `covers` | Note → Symptom \| Finding \| Session \| Instrument \| Intervention \| Mechanism \| Hypothesis \| Question \| Tension | This note is where the thing is written up. | 115 |
 | `measures` | Instrument → Symptom \| Mechanism | Instrument is designed to measure this symptom domain or construct. | 23 |
-| `hasStatus` | Note \| Hypothesis \| Question \| Intervention → Status | Node has this lifecycle status. | 144 |
+| `hasStatus` | Note \| Hypothesis \| Question \| Intervention → Status | Node has this lifecycle status. | 151 |
 
 ### temporal
 
@@ -72,10 +72,10 @@ _Where a thing came from: which note records it, which paper, which author._
 
 | Predicate | Shape | Means | Count |
 |---|---|---|---|
-| `documentedIn` | Session \| Finding \| Symptom \| Intervention \| Tension → Note | The case fact is written up in this note. | 32 |
+| `documentedIn` | Session \| Finding \| Symptom \| Intervention \| Tension → Note | The case fact is written up in this note. | 34 |
 | `definedIn` | Mechanism → Note | Mechanism has its primary development in this note. | 27 |
-| `cites` | Note → Paper | Note cites a paper (a deliberate act, never inferred from prose). | 174 |
-| `authoredBy` | Paper → Author | Paper authored by Author. | 183 |
+| `cites` | Note → Paper | Note cites a paper (a deliberate act, never inferred from prose). | 186 |
+| `authoredBy` | Paper → Author | Paper authored by Author. | 204 |
 
 ### dialectical
 
@@ -83,13 +83,13 @@ _What is contested: evidence, confounds, contradictions, supersession, open ques
 
 | Predicate | Shape | Means | Count |
 |---|---|---|---|
-| `supports` | Paper → Hypothesis \| Mechanism · carries evidence | Paper supports this hypothesis/mechanism. The edge carries the verbatim quote + page locator + confidence + rationale, so a fact and its justification travel together. | 213 |
+| `supports` | Paper → Hypothesis \| Mechanism · carries evidence | Paper supports this hypothesis/mechanism. The edge carries the verbatim quote + page locator + confidence + rationale, so a fact and its justification travel together. | 226 |
 | `pressureTests` | Paper → Hypothesis \| Mechanism · carries evidence | Paper challenges/qualifies this hypothesis/mechanism. Same evidence payload. | 16 |
-| `confounds` | Mechanism \| Symptom \| Intervention → Hypothesis | A rival explanation that must be ruled out before the hypothesis can stand. The honesty predicate of this ontology. | 6 |
+| `confounds` | Mechanism \| Symptom \| Intervention → Hypothesis | A rival explanation that must be ruled out before the hypothesis can stand. The honesty predicate of this ontology. | 9 |
 | `contradicts` | Hypothesis \| Mechanism \| Finding → Hypothesis \| Mechanism \| Finding (undirected) | Direct contradiction. | 0 |
-| `tensionWith` | Hypothesis \| Mechanism \| Symptom \| Finding \| Tension → Hypothesis \| Mechanism \| Symptom \| Finding (undirected) | In unresolved tension with (both endpoints stay live). | 31 |
+| `tensionWith` | Hypothesis \| Mechanism \| Symptom \| Finding \| Tension → Hypothesis \| Mechanism \| Symptom \| Finding (undirected) | In unresolved tension with (both endpoints stay live). | 33 |
 | `supersedes` | Hypothesis \| Finding \| Note → Hypothesis \| Finding \| Note | Replaces a prior version — later screening supersedes an earlier one, a revised hypothesis supersedes its draft. | 0 |
-| `flagsOpenQuestion` | Note \| Hypothesis \| Session \| Finding \| Symptom → Question | Flags an open question the node rests on. | 24 |
+| `flagsOpenQuestion` | Note \| Hypothesis \| Session \| Finding \| Symptom → Question | Flags an open question the node rests on. | 26 |
 
 ### claim
 
@@ -97,7 +97,7 @@ _Argument structure: arguing, depending._
 
 | Predicate | Shape | Means | Count |
 |---|---|---|---|
-| `argues` | Note → Hypothesis | Note argues this hypothesis. | 106 |
+| `argues` | Note → Hypothesis | Note argues this hypothesis. | 111 |
 | `dependsOn` | Hypothesis → Hypothesis \| Question \| Finding | Hypothesis rests on another hypothesis, on a question resolving a particular way, or on a finding holding up. | 9 |
 
 ### weak
@@ -106,7 +106,7 @@ _Casual cross-links for navigation only — deliberately kept out of the argumen
 
 | Predicate | Shape | Means | Count |
 |---|---|---|---|
-| `wikiLinks` | Note → Note \| Session \| Symptom \| Finding \| Instrument \| Intervention \| Mechanism \| Hypothesis \| Question \| Paper \| Tension \| Author | Wiki-style link parsed from prose. Navigation only — kept out of the argument graph. | 248 |
+| `wikiLinks` | Note → Note \| Session \| Symptom \| Finding \| Instrument \| Intervention \| Mechanism \| Hypothesis \| Question \| Paper \| Tension \| Author | Wiki-style link parsed from prose. Navigation only — kept out of the argument graph. | 260 |
 | `mentions` | Note → Mechanism \| Hypothesis \| Paper \| Symptom | Free-text mention — navigation, not argument. | 0 |
 
 ## Lifecycle statuses
@@ -132,4 +132,4 @@ Each node type is authored in one JSON file under `graph/profiles/neuro/catalogs
 | `catalogs/authors.json` | Author | — |
 | `catalogs/tensions.json` | Tension | `tensionWith`, `documentedIn` |
 
-_513 nodes · 1475 edges · ontology v0.1.0._
+_541 nodes · 1559 edges · ontology v0.1.0._

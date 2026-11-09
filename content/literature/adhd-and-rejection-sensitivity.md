@@ -31,6 +31,7 @@ This leaves a real pull in two directions (`tension:rsd-validation-vs-rigor`). T
 
 - **It is a description, not a diagnosis.** Even if rejection sensitivity fits, it is a transdiagnostic feature (§1), so it neither confirms ADHD nor distinguishes it from the mimics already tracked here — [[literature/adhd-and-anxiety|anxiety]] and [[literature/adhd-and-mood|mood]] carry rejection sensitivity too. It belongs under emotional dysregulation, developed in [[literature/adhd-and-anxiety|ADHD & anxiety]].
 - **Beware the innate framing.** The "hardwired RSD" story can crowd out situational and mood-related contributions (van Asselt's risk 2); if rejection-related pain is prominent, that is a reason to look at context and mood, not to close the question.
+- **What to do when it flares in an argument.** [[literature/rejection-sensitivity-in-conflict|Rejection sensitivity in conflict]] takes the practical side — the self-fulfilling conflict loop and the evidence on what interrupts it.
 - **Language for a clinician, used carefully.** If this pattern is part of the internal state, naming it as *rejection sensitivity* (the established term) rather than *RSD* keeps the conversation on evidenced ground while still capturing the experience.
 
 ## References

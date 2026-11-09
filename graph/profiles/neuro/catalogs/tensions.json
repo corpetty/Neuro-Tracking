@@ -117,5 +117,12 @@
     "summary": "Against the marital and young-adult findings, a college study found higher ADHD symptomology related to more social impairment and anger but not to lower romantic-relationship satisfaction or partner violence. The couple-level effect appears real but moderated — by severity, presentation (combined vs inattentive), sample and which metric is used — rather than universal. Held open as a caution against overreading any single relationship measure.",
     "tensionWith": ["hypothesis:adhd-impairs-relationship-quality"],
     "documentedIn": ["note:literature-adhd-and-relationships"]
+  },
+  {
+    "id": "tension:regulate-reaction-vs-heed-signal",
+    "label": "Regulate the reaction, or heed what it is signalling?",
+    "summary": "The rejection-sensitivity conflict literature locates the fix in the sensitive person — cool down, distance, reappraise. Useful, but it risks the same failure the RSD critique names: pushing social-environmental influences out of view. Sometimes criticism is harsh or a partner really is withdrawing, and the reaction is accurate. Supportive relationships are half of what breaks the cycle, so the environment is part of the fix. Held open: regulate the intensity without automatically dismissing the content.",
+    "tensionWith": ["hypothesis:self-regulation-interrupts-rs-conflict-cycle", "hypothesis:rsd-is-under-evidenced-popular-label"],
+    "documentedIn": ["note:literature-rejection-sensitivity-in-conflict"]
   }
 ]

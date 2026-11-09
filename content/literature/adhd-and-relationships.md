@@ -29,7 +29,7 @@ The more useful question is *which* part of ADHD strains relationships, and the 
 
 That mediation is echoed in the interpersonal-emotion literature. Sacchetti and Lefler (2017), studying emerging adults, found that *"[h]igher levels of ADHD symptomology in college students were related to increased social impairment and higher levels of state and trait anger"* — the same emotional-regulation and conflict machinery, independent of the specific relationship metric. (The rest of that sentence is the honest complication in §5.)
 
-The everyday version is familiar: the problem is often less the missed task than the flare that follows being reminded of it. This is also where relationships connect to [[literature/adhd-and-rejection-sensitivity|rejection sensitivity]] — a partner's ordinary correction landing as a disproportionate emotional injury — and to [[literature/adhd-and-impulsivity|impulsivity]]'s emotional facet, the words said in heat that are hard to take back.
+The everyday version is familiar: the problem is often less the missed task than the flare that follows being reminded of it. This is also where relationships connect to [[literature/adhd-and-rejection-sensitivity|rejection sensitivity]] — a partner's ordinary correction landing as a disproportionate emotional injury (what to do about that in the moment is developed in [[literature/rejection-sensitivity-in-conflict|rejection sensitivity in conflict]]) — and to [[literature/adhd-and-impulsivity|impulsivity]]'s emotional facet, the words said in heat that are hard to take back.
 
 ## 3. Presentation matters — the observable conflict signature is in the combined type
 

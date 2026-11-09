@@ -532,5 +532,17 @@
     "covers": ["mechanism:emotional-dysregulation", "mechanism:mood-disturbance", "mechanism:rejection-sensitivity"],
     "argues": ["hypothesis:emotional-dysregulation-is-core-adhd", "hypothesis:emotional-dysregulation-independently-drives-impairment", "hypothesis:emotional-dysregulation-less-medication-responsive", "hypothesis:time-course-separates-adhd-from-bipolar-and-bpd"],
     "hasStatus": ["active"]
+  },
+  {
+    "id": "note:literature-rejection-sensitivity-in-conflict",
+    "label": "Rejection sensitivity in conflict — breaking the loop, not bracing for it",
+    "file": "literature/rejection-sensitivity-in-conflict.md",
+    "summary": "How rejection sensitivity turns disagreements into the rejection it fears (a self-fulfilling expect→perceive→react→elicit loop), and what interrupts it: regulatory capacity, cool focus and self-distancing in the moment, reappraisal instead of suppression, post-conflict reappraisal and supportive repair — with a playbook, and the honest gap that none of it is tested in ADHD.",
+    "partOf": ["note:literature-index"],
+    "cites": ["paper:downey-1998-self-fulfilling-prophecy", "paper:romero-canyas-2010", "paper:ayduk-2000-regulating-interpersonal-self", "paper:gyurak-ayduk-2008", "paper:ayduk-2002-hot-cool-focus", "paper:ayduk-kross-2010", "paper:lieberman-2007-affect-labeling", "paper:john-gross-2004", "paper:butler-2003", "paper:finkel-2013", "paper:bruner-2015", "paper:moukhtarian-2017"],
+    "covers": ["mechanism:rejection-sensitivity", "mechanism:emotional-dysregulation", "tension:regulate-reaction-vs-heed-signal", "intervention:rs-conflict-regulation-skills"],
+    "argues": ["hypothesis:rs-fuels-self-fulfilling-conflict-cycle", "hypothesis:self-regulation-interrupts-rs-conflict-cycle", "hypothesis:cooling-and-distancing-attenuate-rejection-hostility", "hypothesis:reappraisal-not-suppression-in-conflict", "hypothesis:rs-conflict-tools-transfer-to-adhd"],
+    "flagsOpenQuestion": ["question:adhd-relationship-intervention-efficacy"],
+    "hasStatus": ["active"]
   }
 ]

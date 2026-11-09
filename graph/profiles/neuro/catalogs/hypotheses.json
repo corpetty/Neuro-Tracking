@@ -556,5 +556,40 @@
     "label": "Time course and specific features, not emotional intensity, separate ADHD from bipolar and borderline presentations",
     "summary": "Emotional dysregulation and impulsivity are shared by ADHD, bipolar disorder and BPD. Bipolar is episodic with ADHD symptoms persisting between episodes; ADHD and BPD are both chronic, but BPD carries specific features (abandonment fears, self-harm, suicidality, emptiness, stress-related dissociation). The conditions also co-occur (~20%).",
     "hasStatus": ["supported"]
+  },
+  {
+    "id": "hypothesis:rs-fuels-self-fulfilling-conflict-cycle",
+    "label": "In conflict, rejection sensitivity can produce the rejection it fears",
+    "summary": "Anxiously expecting rejection makes ambiguous conflict cues read as rejection; the hostile or negative reaction that follows elicits real rejection from partners, confirming the expectation (expect → perceive → react → elicit). Shown behaviourally in dating couples — for high-RS women, not men, in the cleanest study — and generalised across experimental and diary work.",
+    "derivesFrom": ["mechanism:rejection-sensitivity"],
+    "hasStatus": ["supported"]
+  },
+  {
+    "id": "hypothesis:self-regulation-interrupts-rs-conflict-cycle",
+    "label": "Self-regulatory capacity decides whether rejection sensitivity turns into hostile conflict",
+    "summary": "High rejection sensitivity predicts aggression and hostile conflict mainly when regulatory capacity (delay ability, emotion control, resting RSA) is low; with it, the link weakens. Mostly moderation evidence — people who already had the capacity fared better — rather than proof that training it helps. Supportive relationships are named as the other interrupter.",
+    "derivesFrom": ["hypothesis:rs-fuels-self-fulfilling-conflict-cycle"],
+    "hasStatus": ["being-tested"]
+  },
+  {
+    "id": "hypothesis:cooling-and-distancing-attenuate-rejection-hostility",
+    "label": "Cool focus, self-distancing and naming the feeling lower the heat of a rejection response",
+    "summary": "Shifting attention from bodily/emotional reactions to neutral features (cool focus) experimentally reduces rejection-linked hostility; spontaneous self-distancing tracks less reciprocated negativity in couples' conflicts via reconstrual rather than avoidance; affect labeling dampens limbic response. Each piece is a step removed from a live argument in an adult with ADHD.",
+    "derivesFrom": ["hypothesis:self-regulation-interrupts-rs-conflict-cycle"],
+    "hasStatus": ["being-tested"]
+  },
+  {
+    "id": "hypothesis:reappraisal-not-suppression-in-conflict",
+    "label": "Reappraising a conflict helps; suppressing the reaction backfires on both people",
+    "summary": "Reappraisal has a healthier affective, cognitive and social profile than suppression, and suppression raises the partner's stress and disrupts communication. A brief randomised post-conflict reappraisal exercise preserved marital quality over a year — one trial, in couples not selected for rejection sensitivity or ADHD.",
+    "hasStatus": ["supported"]
+  },
+  {
+    "id": "hypothesis:rs-conflict-tools-transfer-to-adhd",
+    "label": "Rejection-sensitivity conflict tools from general-population research plausibly transfer to adults with ADHD — untested",
+    "summary": "ADHD's relationship damage runs through emotion-regulation problems and hostile conflict, and emotional lability responds only partly to medication, so the general RS regulation tools fit the mechanism. But no trial tests them in ADHD, and fast-escalating conflict has rivals — sleep debt, anxious arousal and low mood all lower the threshold for perceiving rejection — that must be ruled out before reading it as an ADHD/RS pattern.",
+    "derivesFrom": ["hypothesis:rejection-sensitivity-part-of-adhd-ED", "hypothesis:emotion-dysregulation-mediates-adhd-relationship-impact"],
+    "flagsOpenQuestion": ["question:adhd-relationship-intervention-efficacy"],
+    "hasStatus": ["being-tested"]
   }
 ]

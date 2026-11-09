@@ -43,5 +43,12 @@
     "affects": ["symptom:inattention"],
     "documentedIn": ["note:literature-adhd-and-sleep-hygiene"],
     "hasStatus": ["seed"]
+  },
+  {
+    "id": "intervention:rs-conflict-regulation-skills",
+    "label": "Conflict-regulation skills for rejection sensitivity (pre-agreed pause, cool focus, self-distancing, post-conflict reappraisal)",
+    "summary": "A low-risk toolkit assembled from the rejection-sensitivity and emotion-regulation literature: agree a pause signal while calm, shift to cool/distanced focus and name the feeling in the moment, avoid white-knuckle suppression, and do a brief neutral-third-party reappraisal after conflicts. Component evidence ranges from one RCT (reappraisal) to lab analogues; untested as a package or in ADHD. An option on the table, not a tracked protocol.",
+    "documentedIn": ["note:literature-rejection-sensitivity-in-conflict"],
+    "hasStatus": ["seed"]
   }
 ]

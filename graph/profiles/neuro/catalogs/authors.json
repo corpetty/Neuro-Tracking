@@ -135,5 +135,15 @@
   {"id": "author:y-chen-zju", "label": "Y. Chen"},
   {"id": "author:azadeh-beheshti", "label": "Azadeh Beheshti"},
   {"id": "author:caroline-skirrow", "label": "Caroline Skirrow"},
-  {"id": "author:talar-moukhtarian", "label": "Talar R. Moukhtarian"}
+  {"id": "author:talar-moukhtarian", "label": "Talar R. Moukhtarian"},
+  {"id": "author:ozlem-ayduk", "label": "Özlem Ayduk"},
+  {"id": "author:rainer-romero-canyas", "label": "Rainer Romero-Canyas"},
+  {"id": "author:walter-mischel", "label": "Walter Mischel"},
+  {"id": "author:anett-gyurak", "label": "Anett Gyurak"},
+  {"id": "author:ethan-kross", "label": "Ethan Kross"},
+  {"id": "author:matthew-lieberman", "label": "Matthew D. Lieberman"},
+  {"id": "author:oliver-john", "label": "Oliver P. John"},
+  {"id": "author:james-gross", "label": "James J. Gross"},
+  {"id": "author:emily-butler", "label": "Emily A. Butler"},
+  {"id": "author:eli-finkel", "label": "Eli J. Finkel"}
 ]

@@ -1547,5 +1547,105 @@
     "url": "https://doi.org/10.1185/03007995.2014.915800",
     "summary": "Clinical review: adult ADHD resembles and often co-occurs (~20%) with bipolar and borderline personality disorder; bipolar is episodic with ADHD symptoms persisting between episodes, BPD and ADHD are both chronic and share impulsivity and emotional dysregulation, and BPD-specific features (abandonment fears, self-harm, emptiness, dissociation) separate them.",
     "authoredBy": ["author:philip-asherson"]
+  },
+  {
+    "id": "paper:downey-1998-self-fulfilling-prophecy",
+    "label": "The self-fulfilling prophecy in close relationships: rejection sensitivity and rejection by romantic partners",
+    "year": 1998,
+    "venue": "Journal of Personality and Social Psychology, 75(2):545–560",
+    "doi": "10.1037/0022-3514.75.2.545",
+    "url": "https://doi.org/10.1037/0022-3514.75.2.545",
+    "summary": "Diary and lab studies of dating couples: high-RS people's relationships broke up more often, and high-RS women's negative behaviour during conflict discussions helped explain partners' more rejecting post-conflict responses — expecting rejection helps produce it. The conflict-erosion pathway appeared for women, not men.",
+    "authoredBy": ["author:geraldine-downey"]
+  },
+  {
+    "id": "paper:romero-canyas-2010",
+    "label": "Rejection sensitivity and the rejection–hostility link in romantic relationships",
+    "year": 2010,
+    "venue": "Journal of Personality, 78(1):119–148",
+    "doi": "10.1111/j.1467-6494.2009.00611.x",
+    "url": "https://doi.org/10.1111/j.1467-6494.2009.00611.x",
+    "summary": "Review casting rejection sensitivity as a defensive motivational system: perceived rejection triggers hostility and reactive aggression that can elicit rejection from valued partners in a vicious cycle, which self-regulatory skills and supportive relationships can interrupt.",
+    "authoredBy": ["author:rainer-romero-canyas", "author:geraldine-downey", "author:ozlem-ayduk"]
+  },
+  {
+    "id": "paper:ayduk-2000-regulating-interpersonal-self",
+    "label": "Regulating the interpersonal self: strategic self-regulation for coping with rejection sensitivity",
+    "year": 2000,
+    "venue": "Journal of Personality and Social Psychology, 79(5):776–792",
+    "doi": "10.1037/0022-3514.79.5.776",
+    "url": "https://doi.org/10.1037/0022-3514.79.5.776",
+    "summary": "Two longitudinal studies: childhood delay-of-gratification ability (strategic attention deployment) buffered high-RS people from later aggression, peer rejection, low self-worth and drug use. Moderation evidence that regulatory capacity decides whether rejection sensitivity becomes interpersonal trouble.",
+    "authoredBy": ["author:ozlem-ayduk", "author:walter-mischel", "author:geraldine-downey"]
+  },
+  {
+    "id": "paper:gyurak-ayduk-2008",
+    "label": "Resting respiratory sinus arrhythmia buffers against rejection sensitivity via emotion control",
+    "year": 2008,
+    "venue": "Emotion, 8(4):458–467",
+    "doi": "10.1037/1528-3542.8.4.458",
+    "url": "https://doi.org/10.1037/1528-3542.8.4.458",
+    "summary": "High-RS participants reported less emotion control and more hostility in romantic conflicts only when resting RSA (a marker of regulatory flexibility) was also low; emotion control mediated the effect.",
+    "authoredBy": ["author:anett-gyurak", "author:ozlem-ayduk"]
+  },
+  {
+    "id": "paper:ayduk-2002-hot-cool-focus",
+    "label": "Attentional mechanisms linking rejection to hostile reactivity: the role of \"hot\" versus \"cool\" focus",
+    "year": 2002,
+    "venue": "Psychological Science, 13(5):443–448",
+    "doi": "10.1111/1467-9280.00478",
+    "url": "https://doi.org/10.1111/1467-9280.00478",
+    "summary": "Experiment: reliving a personal rejection with a cool focus (the physical setting) rather than a hot focus (bodily and emotional reactions) attenuated hostile thoughts and feelings on implicit and explicit measures.",
+    "authoredBy": ["author:ozlem-ayduk", "author:walter-mischel", "author:geraldine-downey"]
+  },
+  {
+    "id": "paper:ayduk-kross-2010",
+    "label": "From a distance: implications of spontaneous self-distancing for adaptive self-reflection",
+    "year": 2010,
+    "venue": "Journal of Personality and Social Psychology, 98(5):809–829",
+    "doi": "10.1037/a0019205",
+    "url": "https://doi.org/10.1037/a0019205",
+    "summary": "Three studies: spontaneous self-distancing predicted lower emotional and cardiovascular reactivity via reconstrual rather than avoidance, and in couples was associated with more problem-solving and less reciprocation of negativity during conflict.",
+    "authoredBy": ["author:ozlem-ayduk", "author:ethan-kross"]
+  },
+  {
+    "id": "paper:lieberman-2007-affect-labeling",
+    "label": "Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli",
+    "year": 2007,
+    "venue": "Psychological Science, 18(5):421–428",
+    "doi": "10.1111/j.1467-9280.2007.01916.x",
+    "url": "https://doi.org/10.1111/j.1467-9280.2007.01916.x",
+    "summary": "fMRI: labeling the emotion in negative images diminished amygdala and limbic response and engaged right ventrolateral prefrontal cortex. A mechanism for why naming a feeling may dampen it — measured with images, not interpersonal conflict.",
+    "authoredBy": ["author:matthew-lieberman"]
+  },
+  {
+    "id": "paper:john-gross-2004",
+    "label": "Healthy and unhealthy emotion regulation: personality processes, individual differences, and life span development",
+    "year": 2004,
+    "venue": "Journal of Personality, 72(6):1301–1333",
+    "doi": "10.1111/j.1467-6494.2004.00298.x",
+    "url": "https://doi.org/10.1111/j.1467-6494.2004.00298.x",
+    "summary": "Review contrasting reappraisal (changing how an event is construed) with expressive suppression: reappraisal has healthier short-term affective, cognitive and social consequences and is associated with better affect, social functioning and well-being.",
+    "authoredBy": ["author:oliver-john", "author:james-gross"]
+  },
+  {
+    "id": "paper:butler-2003",
+    "label": "The social consequences of expressive suppression",
+    "year": 2003,
+    "venue": "Emotion, 3(1):48–67",
+    "doi": "10.1037/1528-3542.3.1.48",
+    "url": "https://doi.org/10.1037/1528-3542.3.1.48",
+    "summary": "Dyads discussing an upsetting topic: suppressing emotional expression disrupted communication, raised blood pressure in the suppressor's partner, reduced rapport and inhibited relationship formation — the cost of suppression lands on the other person.",
+    "authoredBy": ["author:emily-butler", "author:james-gross"]
+  },
+  {
+    "id": "paper:finkel-2013",
+    "label": "A brief intervention to promote conflict reappraisal preserves marital quality over time",
+    "year": 2013,
+    "venue": "Psychological Science, 24(8):1595–1601",
+    "doi": "10.1177/0956797612474938",
+    "url": "https://doi.org/10.1177/0956797612474938",
+    "summary": "RCT in 120 married couples: a 21-minute conflict-reappraisal writing intervention (taking a neutral third party's perspective) eliminated the normative decline in marital quality over a year, mediated by reduced conflict-related distress.",
+    "authoredBy": ["author:eli-finkel", "author:james-gross"]
   }
 ]
