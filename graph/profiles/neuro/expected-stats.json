@@ -1,10 +1,10 @@
 {
-  "nodes": 541,
-  "edges": 1559,
+  "nodes": 543,
+  "edges": 1571,
   "warnings": 0,
   "byNodeType": {
     "Status": 9,
-    "Note": 52,
+    "Note": 54,
     "Session": 1,
     "Instrument": 12,
     "Finding": 3,
@@ -18,11 +18,11 @@
     "Tension": 18
   },
   "byPredicate": {
-    "hasStatus": 151,
-    "partOf": 51,
-    "covers": 115,
-    "argues": 111,
-    "cites": 186,
+    "hasStatus": 153,
+    "partOf": 53,
+    "covers": 116,
+    "argues": 112,
+    "cites": 188,
     "flagsOpenQuestion": 26,
     "yielded": 3,
     "documentedIn": 34,
@@ -37,7 +37,7 @@
     "dependsOn": 9,
     "authoredBy": 204,
     "tensionWith": 33,
-    "wikiLinks": 260,
+    "wikiLinks": 264,
     "supports": 226,
     "pressureTests": 16
   }

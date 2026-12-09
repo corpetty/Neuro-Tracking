@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Attention &amp; Activity Test</title>
+<meta name="description" content="A free, browser-based 20-minute one-back continuous performance test with optional webcam head-motion tracking, modelled on the published description of QbTest. Reports omissions, commissions, reaction time and its variability, and head movement. Not diagnostic, no normative data, and nothing leaves your device.">
+<style>
+:root{
+  --bg:#faf8f8; --panel:#ffffff; --ink:#2b2b2b; --muted:#6b6b6b; --line:#e2dfdf;
+  --accent:#284b63; --accent-ink:#ffffff; --warn-bg:#fff6e0; --warn-line:#e8c66a;
+  --ok:#2e7d4f; --bad:#b3261e; --chart:#284b63; --chart2:#c06a2b;
+  --stage:#1c1c1c; --stim-red:#d93a33; --stim-blue:#2e6be6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161618; --panel:#1f1f22; --ink:#e6e4e1; --muted:#a3a09b; --line:#34343a;
+    --accent:#7fb2d6; --accent-ink:#10161b; --warn-bg:#2d2614; --warn-line:#8a7232;
+    --ok:#6cc08e; --bad:#f08a80; --chart:#7fb2d6; --chart2:#e39a63;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161618; --panel:#1f1f22; --ink:#e6e4e1; --muted:#a3a09b; --line:#34343a;
+  --accent:#7fb2d6; --accent-ink:#10161b; --warn-bg:#2d2614; --warn-line:#8a7232;
+  --ok:#6cc08e; --bad:#f08a80; --chart:#7fb2d6; --chart2:#e39a63;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.7rem;margin:0 0 .2em;line-height:1.2}
+h2{font-size:1.2rem;margin:1.8em 0 .5em}
+h3{font-size:1rem;margin:1.2em 0 .3em}
+p,li{max-width:70ch}
+a{color:var(--accent)}
+.sub{color:var(--muted);margin-top:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+code{font-size:.9em}
+.js-only{display:none}
+body.pe .js-only{display:block}
+body.pe .no-js{display:none}
+button,.btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 16px}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:flex;gap:8px;align-items:center}
+select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+legend{padding:0 6px;color:var(--muted);font-size:.9rem}
+#cam-wrap{display:none;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+#cam-wrap.on{display:flex}
+#cam-canvas{width:240px;max-width:100%;aspect-ratio:4/3;background:#000;border-radius:8px}
+#cam-status{flex:1;min-width:200px;font-size:.92rem}
+.status-ok{color:var(--ok)} .status-bad{color:var(--bad)}
+#video{position:fixed;left:0;top:0;width:160px;height:120px;opacity:0;pointer-events:none}
+
+/* Test stage */
+#stage{position:fixed;inset:0;background:var(--stage);z-index:50;display:none;cursor:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage.on{display:block}
+#stage.msg-on{cursor:default}
+#fix{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#777}
+#stim{position:absolute;left:50%;top:50%;--sz:min(26vmin,220px);width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);display:none}
+#stim.on{display:block}
+#stim.red{background:var(--stim-red)} #stim.blue{background:var(--stim-blue)}
+#stim.circle{border-radius:50%}
+#fb{position:absolute;left:50%;top:calc(50% + min(18vmin,150px));transform:translateX(-50%);font-size:1.1rem;color:#bbb;min-height:1.5em}
+#stage-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px 16px;color:#e6e6e6;text-align:center}
+#stage-msg.on{display:flex}
+#stage-msg div{max-width:34em}
+#stage-msg p{margin:0 auto .8em}
+#stage-msg .demo{display:flex;gap:18px;justify-content:center;margin:1em 0 1.2em}
+#stage-msg .demo span{width:44px;height:44px;display:inline-block}
+#hud{position:absolute;left:0;right:0;bottom:0;height:4px;background:#2a2a2a}
+#hud i{display:block;height:100%;width:0;background:#3d3d3d}
+#esc-hint{position:absolute;right:12px;top:10px;color:#555;font-size:.8rem}
+
+/* Results */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 .4em}
+.metric{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.metric:last-child{border-bottom:0}
+.metric b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric small{display:block;color:var(--muted);font-size:.8rem}
+.sparks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.spark{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.spark svg{width:100%;height:auto;display:block}
+.spark .t{font-size:.85rem;color:var(--muted)}
+#path-svg{width:100%;max-width:420px;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.flags li{margin:.2em 0}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Open Attention &amp; Activity Test</h1>
+  <p class="sub">A free, browser-based continuous performance test with optional webcam head-motion tracking. It's modelled on the published description of QbTest, a commercial ADHD test made by Qbtech. This test is not affiliated with Qbtech and doesn't use their software, norms or name.</p>
+
+  <div class="box warn">
+    <strong>This is not a diagnostic test.</strong> It has no normative database, so it can't tell you whether a score is unusual for your age and sex. That comparison is the main thing the commercial test sells. Use your results to describe your own performance, track it over time, or bring them to a clinician. Even a properly normed CPT can't diagnose ADHD on its own: anxiety, sleep debt, low mood, medication and plain boredom all change the scores.
+  </div>
+
+  <div class="box">
+    <strong>Privacy:</strong> everything runs in your browser. If you turn on the camera, video frames go to a face detector running on your device and are thrown away. Only head coordinates are kept, and they're kept in memory. Results are saved only if you download them, and a short summary is stored in this browser's local storage for the history table.
+  </div>
+
+  <h2>How the test works</h2>
+  <p>A shape appears in the middle of the screen every two seconds. It's always one of four: a <strong>red circle</strong>, <strong>red square</strong>, <strong>blue circle</strong> or <strong>blue square</strong>. Press the <strong>space bar</strong>, or tap the screen, as quickly as you can whenever the shape is <em>identical to the one just before it</em>, meaning the same shape <em>and</em> the same colour. Don't respond to anything else. That's the whole task, and it runs for 20 minutes. The test is long and monotonous on purpose, because how attention holds up under boredom is what it measures.</p>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Paradigm</td><td>One-back identical-pair continuous performance test</td></tr>
+    <tr><td>Stimulus duration</td><td>200 ms</td></tr>
+    <tr><td>Stimulus onset interval</td><td>2000 ms (fixed)</td></tr>
+    <tr><td>Targets</td><td>25% of trials, at random positions</td></tr>
+    <tr><td>Full run</td><td>600 trials, 20 minutes (10- and 5-minute runs are available for practice)</td></tr>
+    <tr><td>Practice</td><td>24 trials with feedback, not scored</td></tr>
+    <tr><td>Anticipatory response</td><td>Any response under 100 ms after onset</td></tr>
+  </table>
+  <p class="muted">Qbtech's exact timings are in a proprietary manual. These values follow the public descriptions of the one-back task and standard CPT conventions.</p>
+
+  <h2>What it reports</h2>
+  <table>
+    <tr><th>Domain</th><th>Measures</th></tr>
+    <tr><td>Inattention</td><td>Omission errors (missed targets), mean reaction time, reaction-time standard deviation and coefficient of variation, d′ (sensitivity), and the same figures for the second half of the run</td></tr>
+    <tr><td>Impulsivity</td><td>Commission errors (responses to non-targets), commissions on "lures" that share colour or shape with the previous item, anticipatory responses, and extra responses</td></tr>
+    <tr><td>Activity (camera)</td><td>Time active (share of time the head moves faster than 1 cm/s, or faster than the tracking noise floor if that's higher), distance travelled, area covered (distinct 1 cm² cells visited), movement bouts, and a plot of the head's path</td></tr>
+    <tr><td>Time on task</td><td>Every measure split into quarters of the run, to show whether performance drifts as the test goes on</td></tr>
+  </table>
+  <p>Head position is estimated with a webcam face detector, using the midpoint between the eyes. It's scaled to centimetres by assuming a 6.3 cm distance between the pupils. This is much coarser than an infrared marker on a headband. Treat the activity figures as approximate, and compare them only with your own runs on the same setup.</p>
+
+  <p class="no-js box"><strong>The test needs JavaScript.</strong> Everything above describes what it does.</p>
+
+  <!-- Interactive setup -->
+  <section id="setup" class="js-only">
+    <h2>Run the test</h2>
+    <div class="box">
+      <fieldset>
+        <legend>Length</legend>
+        <label><select id="opt-len">
+          <option value="600" selected>20 minutes (full run, 600 trials)</option>
+          <option value="300">10 minutes (300 trials)</option>
+          <option value="150">5 minutes (150 trials)</option>
+        </select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Options</legend>
+        <label><input type="checkbox" id="opt-practice" checked> Practice round first (about 50 seconds)</label>
+        <label><input type="checkbox" id="opt-cam"> Track head movement with the webcam</label>
+      </fieldset>
+      <div id="cam-wrap">
+        <canvas id="cam-canvas" width="320" height="240"></canvas>
+        <div id="cam-status">
+          <p id="cam-msg">Starting camera…</p>
+          <p class="muted">Sit the way you will for the whole test, about an arm's length from the screen, with your face well lit. Then hold still for 5 seconds while the tracking noise is measured.</p>
+          <button id="btn-cal" class="ghost" disabled>Calibrate (hold still 5 s)</button>
+          <p id="cal-msg" class="muted"></p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">Before you start: silence notifications, close other tabs, and use a physical keyboard if you can, because touchscreens add input lag. The screen goes dark and fullscreen. Press <kbd>Esc</kbd> to stop early.</p>
+      <div class="row"><button id="btn-start">Start</button><span id="start-msg" class="muted"></span></div>
+    </div>
+
+    <h3>Open a saved result</h3>
+    <div class="row"><input type="file" id="file-in" accept="application/json,.json"></div>
+  </section>
+
+  <section id="results" class="js-only" hidden></section>
+
+  <section id="history" class="js-only"></section>
+
+  <h2>Reading your results</h2>
+  <p>There are no norms, so there are no percentile or Q-scores. Compare your numbers against three things:</p>
+  <ul>
+    <li><strong>Your own runs.</strong> Repeat the test under different conditions: rested or tired, on or off caffeine, morning or evening. A change against your own baseline is the most trustworthy signal this tool can give. Expect a practice effect on the second run.</li>
+    <li><strong>The direction of the research.</strong> Groups with ADHD tend to show more omissions, more commissions and, most reliably, greater reaction-time variability. That pattern is also found in anxiety, depression, sleep deprivation and other conditions, so it isn't specific to ADHD.</li>
+    <li><strong>A clinician.</strong> If your results worry you, download the file and take it to someone qualified to interpret it alongside an interview and history.</li>
+  </ul>
+  <p class="muted">Timing note: browser timing is accurate to roughly one display frame (about 16 ms at 60 Hz), plus keyboard latency. That adds a constant offset to reaction times but has little effect on variability. Keep the same device between runs you plan to compare.</p>
+</main>
+
+<video id="video" playsinline muted></video>
+
+<div id="stage" role="application" aria-label="Test area">
+  <div id="fix"></div>
+  <div id="stim"></div>
+  <div id="fb" aria-live="polite"></div>
+  <div id="stage-msg"><div id="stage-msg-inner"></div></div>
+  <div id="esc-hint">Esc to stop</div>
+  <div id="hud"><i></i></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+document.body.classList.add('pe');
+
+/* ---------- constants ---------- */
+var SOA = 2000, DUR = 200, ANTICIP = 100, P_TARGET = 0.25, PRACTICE_N = 24, IOD_CM = 6.3;
+var VERSION = 1;
+// ?debug-fast speeds the task up 5x for development checks; results are marked as such.
+var DEBUG_FAST = /[?&]debug-fast\b/.test(location.search);
+if(DEBUG_FAST){ SOA = 400; DUR = 100; }
+var STIM = [
+  {c:'red',  s:'circle', name:'red circle'},
+  {c:'red',  s:'square', name:'red square'},
+  {c:'blue', s:'circle', name:'blue circle'},
+  {c:'blue', s:'square', name:'blue square'}
+];
+var MP_VER = '0.10.14';
+var MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@' + MP_VER;
+var MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+var HIST_KEY = 'oaat-history-v1';
+
+function $(s){ return document.querySelector(s); }
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+};
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---------- stats helpers ---------- */
+function mean(a){ if(!a.length) return null; var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return s/a.length; }
+function sd(a){ if(a.length<2) return null; var m=mean(a), s=0; for(var i=0;i<a.length;i++) s+=(a[i]-m)*(a[i]-m); return Math.sqrt(s/(a.length-1)); }
+function median(a){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y;}); var h=b.length>>1; return b.length%2? b[h] : (b[h-1]+b[h])/2; }
+function quantile(a,q){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y;}); var p=(b.length-1)*q, lo=Math.floor(p), hi=Math.ceil(p); return b[lo]+(b[hi]-b[lo])*(p-lo); }
+// Acklam's inverse normal CDF
+function probit(p){
+  var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.3577518672690,-30.66479806614716,2.506628277459239],
+      b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+      c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+      d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416], q, r;
+  if(p<0.02425){ q=Math.sqrt(-2*Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if(p>1-0.02425){ q=Math.sqrt(-2*Math.log(1-p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  q=p-0.5; r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+
+/* ---------- sequence ---------- */
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function makeSequence(n){
+  var nT = Math.round((n-1)*P_TARGET), idx=[];
+  for(var k=1;k<n;k++) idx.push(k);
+  var tset = {}; shuffle(idx).slice(0,nT).forEach(function(k){ tset[k]=true; });
+  var seq=[Math.floor(Math.random()*4)];
+  for(var i=1;i<n;i++){
+    if(tset[i]) seq.push(seq[i-1]);
+    else { var s; do { s=Math.floor(Math.random()*4); } while(s===seq[i-1]); seq.push(s); }
+  }
+  return seq;
+}
+function shared(a,b){
+  if(STIM[a].c===STIM[b].c) return 'colour';
+  if(STIM[a].s===STIM[b].s) return 'shape';
+  return 'none';
+}
+
+/* ---------- motion tracking ---------- */
+var Motion = {
+  ready:false, on:false, detector:null, stream:null, samples:[], lastVT:-1, timer:null, preview:true, cal:null,
+  init: function(){
+    var self=this;
+    if(self.ready) return Promise.resolve();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error('This browser has no camera API.'));
+    var video=$('#video');
+    self.samples=[]; self.lastVT=-1;
+    return navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false})
+      .then(function(stream){ self.stream=stream; video.srcObject=stream; return video.play(); })
+      .then(function(){ return import(MP_BASE + '/vision_bundle.mjs'); })
+      .then(function(vision){
+        return vision.FilesetResolver.forVisionTasks(MP_BASE + '/wasm').then(function(fs){
+          var make=function(delegate){ return vision.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:MP_MODEL,delegate:delegate},runningMode:'VIDEO',minDetectionConfidence:0.5}); };
+          return make('GPU').catch(function(){ return make('CPU'); });
+        });
+      })
+      .then(function(det){ self.detector=det; self.ready=true; self.start(); });
+  },
+  start: function(){ if(this.on) return; this.on=true; this.tick(); },
+  stop: function(){
+    this.on=false; clearTimeout(this.timer);
+    if(this.stream){ this.stream.getTracks().forEach(function(t){ t.stop(); }); this.stream=null; }
+    if(this.detector){ try { this.detector.close(); } catch(e){} this.detector=null; }
+    this.ready=false;
+  },
+  tick: function(){
+    var self=this; if(!self.on) return;
+    var v=$('#video');
+    if(v.readyState>=2 && v.currentTime!==self.lastVT){
+      self.lastVT=v.currentTime;
+      var t=performance.now(), res=null;
+      try { res=self.detector.detectForVideo(v,t); } catch(e){ res=null; }
+      var best=null;
+      if(res && res.detections){ res.detections.forEach(function(d){ var b=d.boundingBox; if(!best || (b && b.width*b.height > best.boundingBox.width*best.boundingBox.height)) best=d; }); }
+      var W=v.videoWidth, H=v.videoHeight, smp;
+      if(best && best.keypoints && best.keypoints.length>=2){
+        var re=best.keypoints[0], le=best.keypoints[1];
+        var x=(re.x+le.x)/2*W, y=(re.y+le.y)/2*H, iod=Math.hypot((re.x-le.x)*W,(re.y-le.y)*H);
+        smp={t:t,x:x,y:y,iod:iod};
+      } else smp={t:t,miss:true};
+      self.samples.push(smp);
+      if(self.samples.length>60000) self.samples.splice(0,10000);
+      if(self.preview) self.draw(best,W,H);
+    }
+    self.timer=setTimeout(function(){ self.tick(); }, 30);
+  },
+  draw: function(det,W,H){
+    var cv=$('#cam-canvas'), ctx=cv.getContext('2d'), v=$('#video');
+    ctx.save(); ctx.translate(cv.width,0); ctx.scale(-1,1);
+    ctx.drawImage(v,0,0,cv.width,cv.height);
+    if(det){
+      var sx=cv.width/W, sy=cv.height/H, b=det.boundingBox;
+      ctx.strokeStyle='#4fd18b'; ctx.lineWidth=2; ctx.strokeRect(b.originX*sx,b.originY*sy,b.width*sx,b.height*sy);
+      var re=det.keypoints[0], le=det.keypoints[1];
+      ctx.fillStyle='#ffd34d'; ctx.beginPath(); ctx.arc((re.x+le.x)/2*cv.width,(re.y+le.y)/2*cv.height,4,0,7); ctx.fill();
+    }
+    ctx.restore();
+    var m=$('#cam-msg'); m.textContent = det ? 'Face found: tracking.' : 'No face found. Adjust position or lighting.';
+    m.className = det ? 'status-ok' : 'status-bad';
+  },
+  window: function(t0,t1){ return this.samples.filter(function(s){ return s.t>=t0 && s.t<=t1; }); }
+};
+
+/* Smooth positions (cm) with a centred moving average, not across gaps. */
+function toCm(samples, scale){
+  var pts=[]; samples.forEach(function(s){ if(!s.miss) pts.push({t:s.t,x:s.x*scale,y:s.y*scale}); });
+  var out=[], k=2;
+  for(var i=0;i<pts.length;i++){
+    var sx=0,sy=0,n=0;
+    for(var j=Math.max(0,i-k);j<=Math.min(pts.length-1,i+k);j++){ if(Math.abs(pts[j].t-pts[i].t)<=200){ sx+=pts[j].x; sy+=pts[j].y; n++; } }
+    out.push({t:pts[i].t,x:sx/n,y:sy/n});
+  }
+  return out;
+}
+/* Speed over a ~500 ms window (cm/s); null where there's a gap. */
+function speeds(sm){
+  var out=[], j=0;
+  for(var i=0;i<sm.length;i++){
+    while(j<i && sm[j].t < sm[i].t-500) j++;
+    var dt=sm[i].t-sm[j].t;
+    out.push({t:sm[i].t, v: (dt>=300 && dt<=700) ? Math.hypot(sm[i].x-sm[j].x, sm[i].y-sm[j].y)/dt*1000 : null});
+  }
+  return out;
+}
+function calibrate(samples){
+  var valid=samples.filter(function(s){ return !s.miss; });
+  if(valid.length < samples.length*0.7 || valid.length<40) return null;
+  var iod=median(valid.map(function(s){ return s.iod; }));
+  if(!iod || iod<8) return null;
+  var scale=IOD_CM/iod;
+  var sm=toCm(samples,scale);
+  var v=speeds(sm).map(function(s){ return s.v; }).filter(function(x){ return x!=null; });
+  var noiseP95=quantile(v,0.95) || 0;
+  // positional jitter for the distance dead-band: p95 distance from the median position
+  var mx=median(sm.map(function(p){return p.x;})), my=median(sm.map(function(p){return p.y;}));
+  var jit=quantile(sm.map(function(p){ return Math.hypot(p.x-mx,p.y-my); }),0.95) || 0;
+  return { iodPx:iod, scale:scale, noiseP95:noiseP95, threshold:Math.max(1, noiseP95*1.5), deadband:Math.max(0.1, jit*2) };
+}
+function motionMetrics(samples, cal, t0, t1, nBlocks){
+  var win=samples.filter(function(s){ return s.t>=t0 && s.t<=t1; });
+  if(!win.length) return null;
+  var validN=win.filter(function(s){ return !s.miss; }).length;
+  var coverage=validN/win.length;
+  if(validN<20) return {coverage:coverage, insufficient:true};
+  var sm=toCm(win,cal.scale), sp=speeds(sm);
+  var act=0, tot=0, bouts=0, runStart=null, blocks=[];
+  for(var b=0;b<nBlocks;b++) blocks.push({act:0,tot:0});
+  var span=(t1-t0)/nBlocks;
+  sp.forEach(function(s){
+    if(s.v==null){ if(runStart!=null){ if(s.t-runStart>=250) bouts++; runStart=null; } return; }
+    var a=s.v>cal.threshold; tot++; if(a) act++;
+    var bi=Math.min(nBlocks-1, Math.floor((s.t-t0)/span)); blocks[bi].tot++; if(a) blocks[bi].act++;
+    if(a && runStart==null) runStart=s.t;
+    if(!a && runStart!=null){ if(s.t-runStart>=250) bouts++; runStart=null; }
+  });
+  // distance with a hysteresis anchor so jitter doesn't accumulate but slow drift still counts
+  var dist=0, anchor=null, lastT=null;
+  sm.forEach(function(p){
+    if(anchor==null || p.t-lastT>1000){ anchor=p; lastT=p.t; return; }
+    lastT=p.t;
+    var d=Math.hypot(p.x-anchor.x,p.y-anchor.y);
+    if(d>cal.deadband){ dist+=d; anchor=p; }
+  });
+  var cells={}; sm.forEach(function(p){ cells[Math.floor(p.x)+','+Math.floor(p.y)]=1; });
+  var mx=median(sm.map(function(p){return p.x;})), my=median(sm.map(function(p){return p.y;}));
+  var path=[], last=-1e9;
+  sm.forEach(function(p){ if(p.t-last>=250){ path.push([+(-(p.x-mx)).toFixed(2), +(p.y-my).toFixed(2)]); last=p.t; } });
+  return {
+    coverage:coverage, timeActivePct: tot? act/tot*100 : null, distanceM: dist/100, areaCm2: Object.keys(cells).length,
+    bouts:bouts, boutsPerMin: bouts/((t1-t0)/60000),
+    blocksActivePct: blocks.map(function(x){ return x.tot? x.act/x.tot*100 : null; }),
+    path:path
+  };
+}
+
+/* ---------- task runner ---------- */
+var stage=$('#stage'), stimEl=$('#stim'), fbEl=$('#fb'), msgEl=$('#stage-msg'), msgInner=$('#stage-msg-inner'), hudBar=$('#hud i');
+var cur=null;          // active block state
+var waitKey=null;      // resolver for "press to continue"
+var wakeLock=null;
+
+function showMsg(html){ msgInner.innerHTML=html; msgEl.classList.add('on'); stage.classList.add('msg-on'); $('#fix').style.display='none'; }
+function hideMsg(){ msgEl.classList.remove('on'); stage.classList.remove('msg-on'); $('#fix').style.display=''; }
+function waitForGo(){ return new Promise(function(res){ waitKey=res; }); }
+
+function demoHTML(){
+  return '<div class="demo"><span style="background:var(--stim-red);border-radius:50%"></span><span style="background:var(--stim-red)"></span><span style="background:var(--stim-blue);border-radius:50%"></span><span style="background:var(--stim-blue)"></span></div>';
+}
+
+function runBlock(n, practice){
+  return new Promise(function(resolve){
+    var seq=makeSequence(n);
+    var trials=seq.map(function(s,i){
+      return {i:i, stim:s, target: i>0 && s===seq[i-1], lure: i>0 && s!==seq[i-1] ? shared(s,seq[i-1]) : null, onset:null, resp:[]};
+    });
+    var st={trials:trials, i:-1, t0:performance.now()+1200, shown:false, practice:practice, interruptions:0, aborted:false, fbTimer:null, resolve:resolve, ended:false};
+    cur=st;
+    function frame(){
+      if(st.ended) return;
+      var now=performance.now();
+      var next=st.i+1;
+      if(next<n && now >= st.t0 + next*SOA - 4){
+        if(now - (st.t0 + next*SOA) > 500){ st.interruptions++; st.t0 = now - next*SOA; } // the tab stalled: rebase rather than burst
+        st.i=next;
+        var s=STIM[trials[next].stim];
+        stimEl.className='on '+s.c+' '+s.s;
+        trials[next].onset=now; st.shown=true;
+        if(practice && next>0){
+          var pv=trials[next-1], hit=pv.resp.some(function(r){ return r.rt>=ANTICIP; });
+          if(pv.target && !hit){ fbEl.textContent='Missed: that one was a repeat'; fbEl.style.color='#f08a80'; }
+          else fbEl.textContent='';
+        }
+      }
+      if(st.shown && now >= trials[st.i].onset + DUR - 4){ stimEl.className=''; st.shown=false; }
+      if(st.i===n-1 && now >= trials[n-1].onset + SOA){ finishBlock(st); return; }
+      if(!practice && st.i>=0 && (st.i%5===0)) hudBar.style.width=((st.i+1)/n*100).toFixed(1)+'%';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+function finishBlock(st, aborted){
+  if(st.ended) return;
+  st.ended=true; st.aborted=!!aborted; stimEl.className=''; fbEl.textContent=''; hudBar.style.width='0';
+  cur=null;
+  st.resolve({trials:st.trials, t0:st.t0, tEnd:performance.now(), interruptions:st.interruptions, aborted:st.aborted});
+}
+function respond(ts, source){
+  if(waitKey){ var r=waitKey; waitKey=null; r(); return; }
+  var st=cur; if(!st || st.i<0) return;
+  var tr=st.trials[st.i];
+  var rt=ts - tr.onset;
+  if(rt<0 && st.i>0){ tr=st.trials[st.i-1]; rt=ts-tr.onset; }
+  if(rt<0) return;
+  tr.resp.push({rt:Math.round(rt*10)/10, src:source});
+  if(st.practice && tr.resp.length===1){
+    var ok = tr.target && rt>=ANTICIP;
+    fbEl.textContent = ok ? 'Correct' : (tr.target ? 'Too early' : 'Not a match: that one was different from the one before');
+    fbEl.style.color = ok ? '#6cc08e' : '#f08a80';
+  }
+}
+document.addEventListener('keydown', function(e){
+  if(!stage.classList.contains('on')) return;
+  if(e.key===' ' || e.key==='Spacebar' || e.code==='Space'){ e.preventDefault(); if(!e.repeat) respond(e.timeStamp,'key'); }
+  else if(e.key==='Escape'){ e.preventDefault(); abortRun(); }
+});
+stage.addEventListener('pointerdown', function(e){ e.preventDefault(); respond(e.timeStamp, e.pointerType||'pointer'); });
+document.addEventListener('fullscreenchange', function(){
+  // Leaving fullscreen with Esc is the usual way to stop, so treat it as a stop request mid-run.
+  if(!document.fullscreenElement && cur && !cur.practice) abortRun();
+});
+document.addEventListener('visibilitychange', function(){ if(document.hidden && cur) cur.interruptions++; });
+
+var running=null;
+function abortRun(){
+  if(!running) return;
+  running.abort=true;
+  if(waitKey){ var r=waitKey; waitKey=null; r(); }
+  if(cur) finishBlock(cur, true);
+}
+
+function enterStage(){
+  stage.classList.add('on');
+  var el=document.documentElement;
+  if(el.requestFullscreen) el.requestFullscreen().catch(function(){});
+  if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ wakeLock=l; }).catch(function(){});
+}
+function leaveStage(){
+  stage.classList.remove('on'); hideMsg();
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+  if(wakeLock){ wakeLock.release().catch(function(){}); wakeLock=null; }
+}
+
+function startSession(){
+  var n=+$('#opt-len').value, practice=$('#opt-practice').checked, useCam=$('#opt-cam').checked;
+  if(useCam && !(Motion.ready && Motion.cal)){ $('#start-msg').textContent='Calibrate the camera first, or turn camera tracking off.'; return; }
+  $('#start-msg').textContent='';
+  running={abort:false};
+  Motion.preview=false;
+  enterStage();
+  var p=Promise.resolve();
+  if(practice){
+    p=p.then(function(){
+      showMsg('<div><p><strong>Practice round</strong></p><p>Shapes will appear one at a time:</p>'+demoHTML()+'<p>Press <strong>SPACE</strong> (or tap) as fast as you can when a shape is <strong>exactly the same</strong> as the one right before it, meaning the same shape <em>and</em> the same colour. Otherwise do nothing.</p><p>You\'ll see feedback during practice.</p><p class="muted">Press SPACE or tap to begin.</p></div>');
+      return waitForGo();
+    }).then(function(){ if(running.abort) return; hideMsg(); return runBlock(PRACTICE_N, true); });
+  }
+  var mainRes=null;
+  p.then(function(){
+    if(running.abort) return;
+    showMsg('<div><p><strong>The test</strong></p><p>Same rule: press SPACE only when a shape is identical to the one before it. There\'s no feedback this time. It lasts about '+Math.max(1,Math.round(n*SOA/60000))+(Math.round(n*SOA/60000)>1?' minutes.':' minute.')+'</p><p>Stay facing the screen, and don\'t worry if you miss some. Everyone does.</p><p class="muted">Press SPACE or tap to begin.</p></div>');
+    return waitForGo();
+  }).then(function(){
+    if(running.abort) return;
+    hideMsg();
+    return runBlock(n, false).then(function(r){ mainRes=r; });
+  }).then(function(){
+    leaveStage();
+    var aborted=running.abort; running=null;
+    Motion.preview=true;
+    if(!mainRes){ $('#start-msg').textContent='Stopped before the test began.'; return; }
+    var result=buildResult(mainRes, n, useCam, aborted);
+    if(useCam){ // release the camera once the run is over
+      Motion.stop(); Motion.cal=null; $('#opt-cam').checked=false; $('#cam-wrap').classList.remove('on');
+      $('#btn-cal').disabled=true; $('#btn-cal').textContent='Calibrate (hold still 5 s)'; $('#cal-msg').textContent='';
+    }
+    saveHistory(result);
+    renderResult(result, true);
+  });
+}
+
+/* ---------- scoring ---------- */
+function scoreTrial(t){
+  var anticip=t.resp.some(function(r){ return r.rt<ANTICIP; });
+  var valid=t.resp.filter(function(r){ return r.rt>=ANTICIP; });
+  var first=valid[0]||null, outcome;
+  if(t.target) outcome = first ? 'hit' : 'omission';
+  else outcome = first ? 'commission' : 'correct-rejection';
+  return {outcome:outcome, rt: first? first.rt : null, anticipatory:anticip, extra: Math.max(0, t.resp.length-1)};
+}
+function scoreSet(trials){
+  var T=0,N=0,hits=0,om=0,com=0,lureN=0,lureC=0,ant=0,extra=0,rts=[];
+  trials.forEach(function(t){
+    if(t.i===0 && !t.target) { if(t.sc.anticipatory) ant++; extra+=t.sc.extra; return; }
+    if(t.target){ T++; if(t.sc.outcome==='hit'){ hits++; rts.push(t.sc.rt); } else om++; }
+    else { N++; if(t.lure!=='none'){ lureN++; if(t.sc.outcome==='commission') lureC++; } if(t.sc.outcome==='commission') com++; }
+    if(t.sc.anticipatory) ant++; extra+=t.sc.extra;
+  });
+  var H=(hits+0.5)/(T+1), F=(com+0.5)/(N+1);
+  var m=mean(rts), s=sd(rts);
+  return {
+    targets:T, nontargets:N, hits:hits, omissions:om, commissions:com,
+    omissionPct: T? om/T*100 : null, commissionPct: N? com/N*100 : null,
+    lureCommissionPct: lureN? lureC/lureN*100 : null,
+    meanRT:m, medianRT:median(rts), sdRT:s, cvRT:(m&&s)? s/m : null,
+    dprime: (T&&N)? probit(H)-probit(F) : null,
+    anticipatory:ant, extraResponses:extra
+  };
+}
+function buildResult(res, n, useCam, aborted){
+  var done=res.trials.filter(function(t){ return t.onset!=null; });
+  done.forEach(function(t){ t.sc=scoreTrial(t); });
+  var nB=4, per=Math.ceil(done.length/nB), blocks=[];
+  for(var b=0;b<nB;b++){ var sl=done.slice(b*per,(b+1)*per); if(sl.length) blocks.push(scoreSet(sl)); }
+  var half=done.slice(Math.floor(done.length/2));
+  var t0=done.length? done[0].onset : res.t0, t1=done.length? done[done.length-1].onset+SOA : res.tEnd;
+  var motion=null;
+  if(useCam && Motion.cal) motion=motionMetrics(Motion.samples, Motion.cal, t0, Math.min(t1,res.tEnd), blocks.length||1);
+  var inputs={}; done.forEach(function(t){ t.resp.forEach(function(r){ inputs[r.src]=(inputs[r.src]||0)+1; }); });
+  return {
+    tool:'Open Attention & Activity Test', version:VERSION, date:new Date().toISOString(),
+    config:{debugFast:DEBUG_FAST, trialsPlanned:n, soaMs:SOA, stimMs:DUR, pTarget:P_TARGET, anticipatoryMs:ANTICIP},
+    trialsCompleted:done.length, minutes: done.length*SOA/60000, aborted:aborted, interruptions:res.interruptions,
+    inputs:inputs, userAgent:navigator.userAgent,
+    summary:scoreSet(done), secondHalf:scoreSet(half), blocks:blocks,
+    calibration: useCam && Motion.cal ? Motion.cal : null, motion:motion,
+    trials: done.map(function(t){ return {i:t.i, stim:STIM[t.stim].name, target:t.target, lure:t.lure, onsetMs:Math.round(t.onset-t0), responses:t.resp, outcome:t.sc.outcome, rt:t.sc.rt, anticipatory:t.sc.anticipatory}; })
+  };
+}
+
+/* ---------- rendering ---------- */
+function f(v,d,unit){ if(v==null||!isFinite(v)) return '—'; return v.toFixed(d)+(unit||''); }
+function metric(label, val, hint){ return '<div class="metric"><span>'+esc(label)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span><b>'+val+'</b></div>'; }
+function spark(title, vals, d, unit){
+  var w=240,h=80,px=22,py=14, pts=[];
+  var fin=vals.filter(function(v){ return v!=null && isFinite(v); });
+  if(fin.length<2) return '';
+  var lo=Math.min.apply(null,fin), hi=Math.max.apply(null,fin); if(hi-lo<1e-9){ hi+=1; lo-=1; }
+  vals.forEach(function(v,i){ if(v==null) return; pts.push([px+i*(w-2*px)/(vals.length-1), h-py-(v-lo)/(hi-lo)*(h-2*py), v]); });
+  var line=pts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ');
+  var dots=pts.map(function(p,i){ return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="var(--chart)"><title>Quarter '+(i+1)+': '+f(p[2],d,unit)+'</title></circle><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-7).toFixed(1)+'" font-size="10" text-anchor="middle" fill="var(--muted)">'+f(p[2],d)+'</text>'; }).join('');
+  var axis=vals.map(function(_,i){ return '<text x="'+(px+i*(w-2*px)/(vals.length-1)).toFixed(1)+'" y="'+(h-1)+'" font-size="9" text-anchor="middle" fill="var(--muted)">Q'+(i+1)+'</text>'; }).join('');
+  return '<div class="spark"><div class="t">'+esc(title)+'</div><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+' by quarter"><polyline points="'+line+'" fill="none" stroke="var(--chart)" stroke-width="2"/>'+dots+axis+'</svg></div>';
+}
+function pathSVG(path){
+  if(!path || path.length<2) return '';
+  var R=5; path.forEach(function(p){ R=Math.max(R,Math.abs(p[0])+1,Math.abs(p[1])+1); }); R=Math.ceil(R);
+  var grid=''; for(var g=-R; g<=R; g+=(R>15?5:1)){ grid+='<line x1="'+g+'" y1="'+(-R)+'" x2="'+g+'" y2="'+R+'" stroke="var(--line)" stroke-width="'+(R/250)+'"/><line x1="'+(-R)+'" y1="'+g+'" x2="'+R+'" y2="'+g+'" stroke="var(--line)" stroke-width="'+(R/250)+'"/>'; }
+  var pts=path.map(function(p){ return p[0]+','+p[1]; }).join(' ');
+  return '<svg id="path-svg" viewBox="'+(-R)+' '+(-R)+' '+(2*R)+' '+(2*R)+'" role="img" aria-label="Head movement path, centimetres">'+grid+'<polyline points="'+pts+'" fill="none" stroke="var(--chart2)" stroke-width="'+(R/120)+'" stroke-linejoin="round" opacity=".85"/><circle cx="0" cy="0" r="'+(R/60)+'" fill="var(--chart)"/></svg><p class="muted" style="font-size:.85rem">Grid lines every '+(R>15?5:1)+' cm, centred on your median position and drawn as if you were looking at a mirror. Sampled every 250 ms.</p>';
+}
+function renderResult(r, fresh){
+  var s=r.summary, h=r.secondHalf, m=r.motion, flags=[];
+  if(r.config && r.config.debugFast) flags.push('Debug fast mode (5× speed). This was not a real run.');
+  if(r.aborted) flags.push('Stopped early: '+r.trialsCompleted+' of '+r.config.trialsPlanned+' trials completed.');
+  if(r.minutes<15) flags.push('Short run ('+f(r.minutes,1)+' min). Lapses of vigilance mostly show up late in a long run, so a short run underestimates them.');
+  if(r.interruptions) flags.push('The tab was hidden or stalled '+r.interruptions+' time(s). Timing around those points is unreliable.');
+  if(r.inputs && (r.inputs.touch||r.inputs.pen)) flags.push('Touch input was used. Touchscreens add latency, so compare reaction times only with other touch runs.');
+  if(m && m.coverage<0.8) flags.push('The face was tracked in only '+f(m.coverage*100,0)+'% of frames, so the activity figures are incomplete.');
+  if(s.targets && s.omissionPct>50) flags.push('More than half the targets were missed. Check that the rule was clear: respond only to an exact repeat.');
+  var html='<h2>Results</h2><p class="muted">'+esc(new Date(r.date).toLocaleString())+' · '+f(r.minutes,1)+' min · '+r.trialsCompleted+' trials ('+s.targets+' targets)</p>';
+  if(flags.length) html+='<div class="box warn"><ul class="flags">'+flags.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
+  html+='<div class="cards">';
+  html+='<div class="card"><h3>Inattention</h3>'+
+    metric('Omission errors', s.omissions+' ('+f(s.omissionPct,1,'%')+')', 'targets missed')+
+    metric('Mean reaction time', f(s.meanRT,0,' ms'), 'correct responses')+
+    metric('RT variability (SD)', f(s.sdRT,0,' ms'), 'larger means less consistent')+
+    metric('RT variability (CV)', f(s.cvRT,2), 'SD ÷ mean')+
+    metric('Second-half RT SD', f(h.sdRT,0,' ms'), 'after fatigue sets in')+
+    metric('Second-half omissions', f(h.omissionPct,1,'%'))+
+    metric('Sensitivity d′', f(s.dprime,2), 'higher means better discrimination')+'</div>';
+  html+='<div class="card"><h3>Impulsivity</h3>'+
+    metric('Commission errors', s.commissions+' ('+f(s.commissionPct,1,'%')+')', 'responses to non-targets')+
+    metric('Commissions on lures', f(s.lureCommissionPct,1,'%'), 'non-targets sharing colour or shape')+
+    metric('Anticipatory responses', s.anticipatory, 'under '+ANTICIP+' ms')+
+    metric('Extra responses', s.extraResponses, 'more than one press on a trial')+
+    metric('Second-half commissions', f(h.commissionPct,1,'%'))+'</div>';
+  if(m && !m.insufficient){
+    html+='<div class="card"><h3>Activity</h3>'+
+      metric('Time active', f(m.timeActivePct,1,'%'), 'moving faster than '+f(r.calibration.threshold,1)+' cm/s')+
+      metric('Distance', f(m.distanceM,2,' m'), 'total head travel')+
+      metric('Area', m.areaCm2+' cm²', 'distinct 1 cm cells visited')+
+      metric('Movement bouts', m.bouts+' ('+f(m.boutsPerMin,1)+'/min)')+
+      metric('Tracking coverage', f(m.coverage*100,0,'%'))+
+      metric('Noise floor', f(r.calibration.noiseP95,2,' cm/s'), 'apparent speed while still')+'</div>';
+  } else if(m && m.insufficient){
+    html+='<div class="card"><h3>Activity</h3><p class="muted">The face wasn\'t tracked well enough to compute activity.</p></div>';
+  } else {
+    html+='<div class="card"><h3>Activity</h3><p class="muted">Camera tracking was off for this run.</p></div>';
+  }
+  html+='</div>';
+  if(r.blocks && r.blocks.length>=2){
+    html+='<h3>Over time (quarters of the run)</h3><div class="sparks">'+
+      spark('Mean reaction time (ms)', r.blocks.map(function(b){return b.meanRT;}),0)+
+      spark('Reaction-time SD (ms)', r.blocks.map(function(b){return b.sdRT;}),0)+
+      spark('Omissions (%)', r.blocks.map(function(b){return b.omissionPct;}),1)+
+      spark('Commissions (%)', r.blocks.map(function(b){return b.commissionPct;}),1)+
+      (m && m.blocksActivePct ? spark('Time active (%)', m.blocksActivePct,1) : '')+'</div>';
+  }
+  if(m && m.path) html+='<h3>Head movement</h3>'+pathSVG(m.path);
+  html+='<div class="row" style="margin-top:16px"><button id="dl-json">Download full result (JSON)</button><button id="dl-csv" class="ghost">Download trials (CSV)</button>'+(fresh?'':'<span class="muted">Viewing a loaded file</span>')+'</div>';
+  var box=$('#results'); box.innerHTML=html; box.hidden=false;
+  $('#dl-json').onclick=function(){ download('attention-test-'+r.date.slice(0,16).replace(/[:T]/g,'-')+'.json', JSON.stringify(r,null,1), 'application/json'); };
+  $('#dl-csv').onclick=function(){ download('attention-test-trials-'+r.date.slice(0,16).replace(/[:T]/g,'-')+'.csv', toCSV(r), 'text/csv'); };
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+  renderHistory();
+}
+function toCSV(r){
+  var rows=[['trial','stimulus','target','lure','onset_ms','first_rt_ms','n_responses','outcome','anticipatory']];
+  r.trials.forEach(function(t){ rows.push([t.i,t.stim,t.target,t.lure||'',t.onsetMs,t.rt==null?'':t.rt,t.responses.length,t.outcome,t.anticipatory]); });
+  return rows.map(function(x){ return x.join(','); }).join('\n');
+}
+function download(name, text, type){
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---------- history ---------- */
+function saveHistory(r){
+  var hist=store.get(HIST_KEY, []);
+  if(!Array.isArray(hist)) hist=[];
+  hist.push({date:r.date, minutes:r.minutes, aborted:r.aborted, s:r.summary, m: r.motion && !r.motion.insufficient ? {timeActivePct:r.motion.timeActivePct, distanceM:r.motion.distanceM, areaCm2:r.motion.areaCm2} : null});
+  if(hist.length>50) hist=hist.slice(-50);
+  store.set(HIST_KEY, hist);
+}
+function renderHistory(){
+  var hist=store.get(HIST_KEY, []), el=$('#history');
+  if(!Array.isArray(hist) || !hist.length){ el.innerHTML=''; return; }
+  var rows=hist.slice().reverse().map(function(x){
+    return '<tr><td>'+esc(new Date(x.date).toLocaleString())+'</td><td>'+f(x.minutes,1)+(x.aborted?'*':'')+'</td><td>'+f(x.s.omissionPct,1,'%')+'</td><td>'+f(x.s.commissionPct,1,'%')+'</td><td>'+f(x.s.meanRT,0)+'</td><td>'+f(x.s.sdRT,0)+'</td><td>'+f(x.s.dprime,2)+'</td><td>'+(x.m?f(x.m.timeActivePct,1,'%'):'—')+'</td><td>'+(x.m?f(x.m.distanceM,2):'—')+'</td></tr>';
+  }).join('');
+  el.innerHTML='<h2>Your runs in this browser</h2><div class="scroll"><table><tr><th>When</th><th>Min</th><th>Omit</th><th>Commit</th><th>RT ms</th><th>RT SD</th><th>d′</th><th>Active</th><th>Dist m</th></tr>'+rows+'</table></div><p class="muted" style="font-size:.85rem">* stopped early. Stored only in this browser\'s local storage. <button id="clear-hist" class="ghost" style="padding:2px 10px;font-size:.85rem">Clear history</button></p>';
+  $('#clear-hist').onclick=function(){ if(confirm('Delete the run history stored in this browser? Downloaded files are not affected.')){ store.set(HIST_KEY, []); renderHistory(); } };
+}
+
+/* ---------- setup wiring ---------- */
+$('#opt-cam').addEventListener('change', function(){
+  var wrap=$('#cam-wrap');
+  if(this.checked){
+    wrap.classList.add('on'); $('#cam-msg').textContent='Starting camera and loading the face detector…'; $('#cam-msg').className='';
+    Motion.preview=true;
+    Motion.init().then(function(){ $('#btn-cal').disabled=false; }).catch(function(e){
+      $('#cam-msg').textContent='Camera unavailable: '+(e && e.message || e)+'. You can still run the test without it.'; $('#cam-msg').className='status-bad';
+      $('#opt-cam').checked=false;
+    });
+  } else {
+    Motion.stop(); Motion.cal=null; wrap.classList.remove('on'); $('#btn-cal').disabled=true; $('#cal-msg').textContent='';
+  }
+});
+$('#btn-cal').addEventListener('click', function(){
+  var btn=this; btn.disabled=true; var t0=performance.now(), left=5;
+  $('#cal-msg').textContent='Hold still… 5';
+  var iv=setInterval(function(){
+    left--; if(left>0){ $('#cal-msg').textContent='Hold still… '+left; return; }
+    clearInterval(iv);
+    var cal=calibrate(Motion.window(t0, performance.now()));
+    btn.disabled=false; btn.textContent='Recalibrate';
+    if(!cal){ Motion.cal=null; $('#cal-msg').textContent='Calibration failed: the face was not tracked steadily. Improve the lighting or framing and try again.'; return; }
+    Motion.cal=cal;
+    $('#cal-msg').textContent='Calibrated. The noise floor is '+cal.noiseP95.toFixed(2)+' cm/s, so movement counts as "active" above '+cal.threshold.toFixed(1)+' cm/s.';
+  }, 1000);
+});
+$('#btn-start').addEventListener('click', startSession);
+$('#file-in').addEventListener('change', function(){
+  var file=this.files && this.files[0]; if(!file) return;
+  file.text().then(function(t){
+    var r=JSON.parse(t);
+    if(!r || !r.summary || !r.trials) throw new Error('not a result file');
+    renderResult(r, false);
+  }).catch(function(e){ alert('Could not read that file: '+e.message); });
+});
+renderHistory();
+})();
+</script>
+</body>
+</html>

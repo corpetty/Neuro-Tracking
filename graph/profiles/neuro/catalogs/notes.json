@@ -7,6 +7,25 @@
     "hasStatus": ["stable"]
   },
   {
+    "id": "note:tools-index",
+    "label": "Tools",
+    "file": "tools/index.md",
+    "summary": "Section landing: free in-browser self-measurement tools, none diagnostic.",
+    "partOf": ["note:index"],
+    "hasStatus": ["active"]
+  },
+  {
+    "id": "note:tools-attention-test",
+    "label": "Open Attention & Activity Test",
+    "file": "tools/attention-test.md",
+    "summary": "A free, in-browser one-back continuous performance test with optional webcam head-motion tracking, modelled on QbTest's published description. Reports raw inattention, impulsivity and activity measures; has no norms, so it produces no Q-scores and is not diagnostic. Has an interactive companion page.",
+    "partOf": ["note:tools-index"],
+    "covers": ["instrument:continuous-performance-test"],
+    "cites": ["paper:arrondo-2024", "paper:kofler-2013"],
+    "argues": ["hypothesis:no-single-measure-is-diagnostic"],
+    "hasStatus": ["active"]
+  },
+  {
     "id": "note:literature-index",
     "label": "Literature index",
     "file": "literature/index.md",

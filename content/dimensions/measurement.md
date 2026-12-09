@@ -19,7 +19,7 @@ The most important — and least intuitive — fact about ADHD measurement is th
 At the mechanism level, each dissociable process has a characteristic task:
 
 - **Response inhibition** — stop-signal task, go/no-go (`instrument:stop-signal-task`; also the [[literature/ADHD-traits-inhibition-learning|Cognitive Trade-off Task]]).
-- **Sustained attention & reaction-time variability** — the continuous performance test (`instrument:continuous-performance-test`). Reaction-time variability is one of the most robust ADHD findings: Kofler et al.'s (2013) meta-analysis of 319 studies reported that *"children/adolescents (Hedges' g = 0.76) and adults (g = 0.46) with ADHD demonstrated greater RT variability relative to TD groups."*
+- **Sustained attention & reaction-time variability** — the continuous performance test (`instrument:continuous-performance-test`). Reaction-time variability is one of the most robust ADHD findings: Kofler et al.'s (2013) meta-analysis of 319 studies reported that *"children/adolescents (Hedges' g = 0.76) and adults (g = 0.46) with ADHD demonstrated greater RT variability relative to TD groups."* You can take a free, unnormed version in the browser: [[tools/attention-test|Open Attention & Activity Test]].
 - **Working memory** — n-back and complex-span tasks (`instrument:working-memory-task`).
 - **Reward / delay aversion** — delay-discounting and choice-delay paradigms (`instrument:delay-discounting-task`); ADHD is associated with steeper discounting of delayed rewards (Jackson & MacKillop, 2016).
 - **Temporal processing** and **arousal / state regulation** round out the set.
