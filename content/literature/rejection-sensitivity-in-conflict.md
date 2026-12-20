@@ -11,6 +11,9 @@ tags:
   - literature-review
 ---
 
+> [!tip] Practical companion
+> [[resources/adhd-emotions-and-relationships-guide|ADHD, Emotions and Relationships — A Practical Guide]] has a PAUSE plan, scripts and a reflection log that map step for step onto the playbook in §5. See [[resources/adhd-emotions-guide-compared|how the guide compares]].
+
 A companion to [[literature/adhd-and-rejection-sensitivity|ADHD & rejection sensitivity]], which asks *what* the phenomenon is. This note asks the practical question: when someone is highly rejection-sensitive, what happens in an argument, and what actually helps?
 
 A word on names first. "Rejection sensitivity disorder" is not a recognised diagnosis. The popular term is "rejection sensitive dysphoria" (RSD), which the companion note shows to be an under-evidenced label. The established construct is **rejection sensitivity**: a disposition to anxiously expect, readily perceive, and overreact to rejection. That construct has three decades of conflict research behind it, and nearly all of what follows comes from that research. Every quotation is verbatim from the cited source and is carried as an evidence triple in `interpretive/rejection-sensitivity-in-conflict.jsonl`.

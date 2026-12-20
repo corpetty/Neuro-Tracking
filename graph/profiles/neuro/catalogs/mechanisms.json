@@ -46,7 +46,7 @@
     "summary": "Chronic anxious arousal produces internal churn that is phenomenologically near-identical to internal hyperactivity, and frequently co-occurs with ADHD. The single most important thing to rule out here.",
     "definedIn": ["note:about-me-connections"],
     "mayExplain": ["symptom:internal-restlessness"],
-    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd"]
+    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd", "hypothesis:mood-congruent-recall-narrows-conflict-perspective", "hypothesis:emotion-dysregulation-differs-by-person-level-factors"]
   },
   {
     "id": "mechanism:sleep-debt",
@@ -54,7 +54,7 @@
     "summary": "Insufficient or fragmented sleep degrades attention and produces restlessness — a mimic that must be excluded before attributing symptoms to ADHD.",
     "definedIn": ["note:about-me-diagnostics"],
     "mayExplain": ["symptom:inattention", "symptom:internal-restlessness"],
-    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd"]
+    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd", "hypothesis:mood-congruent-recall-narrows-conflict-perspective"]
   },
   {
     "id": "mechanism:mood-disturbance",
@@ -62,7 +62,7 @@
     "summary": "Depression and chronic stress produce concentration difficulty and inner agitation. Another mimic on the differential.",
     "definedIn": ["note:about-me-diagnostics"],
     "mayExplain": ["symptom:inattention", "symptom:internal-restlessness"],
-    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd"]
+    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd", "hypothesis:mood-congruent-recall-narrows-conflict-perspective", "hypothesis:emotion-dysregulation-differs-by-person-level-factors"]
   },
   {
     "id": "mechanism:sustained-attention",

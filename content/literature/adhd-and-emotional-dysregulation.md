@@ -9,6 +9,9 @@ tags:
   - literature-review
 ---
 
+> [!tip] Practical companion
+> [[resources/adhd-emotions-and-relationships-guide|ADHD, Emotions and Relationships — A Practical Guide]] turns this research into tools. [[resources/adhd-emotions-guide-compared|The comparison]] notes one result that tempers §4: a DBT-informed skills trial reportedly did not move emotion regulation at 14 weeks.
+
 Emotional dysregulation has come up again and again in this notebook: as what ADHD shares with [[literature/adhd-and-anxiety|anxiety]] and [[literature/adhd-and-mood|mood]], as the root of [[literature/adhd-and-rejection-sensitivity|rejection sensitivity]], as the "urgency" facet of [[literature/adhd-and-impulsivity|impulsivity]], as what carries much of the strain in [[literature/adhd-and-relationships|relationships]], and as the most persistent feature of one [[literature/adhd-biotypes|brain-derived biotype]]. This note gives it a page of its own. It covers how big the effect is, whether it belongs to ADHD itself or to something co-occurring, what it costs, how well treatment reaches it, and where it blurs into other conditions. Every quotation below is verbatim from the cited source (PubMed abstracts, or PMC full text for Pan et al.) and is carried as an evidence triple in `interpretive/adhd-and-emotional-dysregulation.jsonl`.
 
 "Emotional dysregulation" here means difficulty modulating emotional responses: quick temper, low frustration tolerance, rapid mood shifts (emotional *lability*), and a slow return to baseline (`mechanism:emotional-dysregulation`). The literature also uses narrower labels, such as *emotional impulsivity* and *deficient emotional self-regulation*, and the proliferation of terms is part of the problem (§2).
