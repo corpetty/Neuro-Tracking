@@ -25,7 +25,7 @@ Ontology for Neuro-Tracking: a personal neuro/cognitive research notebook. Two a
 | **Hypothesis** | `hypothesis:` | A load-bearing assertion the notebook is trying to defend or falsify. Never a diagnosis — always something that can be pressure-tested. | 95 |
 | **Question** | `question:` | An open problem the notebook is working on; can gate a Note, a Hypothesis, or a next Session. | 5 |
 | **Paper** | `paper:` | An external work cited: journal article, preprint, book, clinical guideline. | 172 |
-| **Author** | `author:` | Who produced a Paper. | 152 |
+| **Author** | `author:` | Who produced a Paper. | 153 |
 | **Tension** | `tension:` | A competing-explanation or trade-off held open on purpose — e.g. ADHD vs. anxiety as the source of the same symptom. Reified so it cannot quietly resolve itself. | 18 |
 | **Status** | `status:` | Lifecycle status (a hub-transit type: reachable but never traversed through). | 9 |
 
@@ -75,7 +75,7 @@ _Where a thing came from: which note records it, which paper, which author._
 | `documentedIn` | Session \| Finding \| Symptom \| Intervention \| Tension → Note | The case fact is written up in this note. | 36 |
 | `definedIn` | Mechanism → Note | Mechanism has its primary development in this note. | 27 |
 | `cites` | Note → Paper | Note cites a paper (a deliberate act, never inferred from prose). | 215 |
-| `authoredBy` | Paper → Author | Paper authored by Author. | 210 |
+| `authoredBy` | Paper → Author | Paper authored by Author. | 211 |
 
 ### dialectical
 
@@ -83,8 +83,8 @@ _What is contested: evidence, confounds, contradictions, supersession, open ques
 
 | Predicate | Shape | Means | Count |
 |---|---|---|---|
-| `supports` | Paper → Hypothesis \| Mechanism · carries evidence | Paper supports this hypothesis/mechanism. The edge carries the verbatim quote + page locator + confidence + rationale, so a fact and its justification travel together. | 229 |
-| `pressureTests` | Paper → Hypothesis \| Mechanism · carries evidence | Paper challenges/qualifies this hypothesis/mechanism. Same evidence payload. | 20 |
+| `supports` | Paper → Hypothesis \| Mechanism · carries evidence | Paper supports this hypothesis/mechanism. The edge carries the verbatim quote + page locator + confidence + rationale, so a fact and its justification travel together. | 235 |
+| `pressureTests` | Paper → Hypothesis \| Mechanism · carries evidence | Paper challenges/qualifies this hypothesis/mechanism. Same evidence payload. | 23 |
 | `confounds` | Mechanism \| Symptom \| Intervention → Hypothesis | A rival explanation that must be ruled out before the hypothesis can stand. The honesty predicate of this ontology. | 14 |
 | `contradicts` | Hypothesis \| Mechanism \| Finding → Hypothesis \| Mechanism \| Finding (undirected) | Direct contradiction. | 0 |
 | `tensionWith` | Hypothesis \| Mechanism \| Symptom \| Finding \| Tension → Hypothesis \| Mechanism \| Symptom \| Finding (undirected) | In unresolved tension with (both endpoints stay live). | 33 |
@@ -132,4 +132,4 @@ Each node type is authored in one JSON file under `graph/profiles/neuro/catalogs
 | `catalogs/authors.json` | Author | — |
 | `catalogs/tensions.json` | Tension | `tensionWith`, `documentedIn` |
 
-_563 nodes · 1662 edges · ontology v0.1.0._
+_564 nodes · 1672 edges · ontology v0.1.0._

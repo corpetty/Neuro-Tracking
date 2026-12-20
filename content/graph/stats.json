@@ -1,6 +1,6 @@
 {
-  "nodes": 563,
-  "edges": 1662,
+  "nodes": 564,
+  "edges": 1672,
   "warnings": 0,
   "byNodeType": {
     "Status": 9,
@@ -14,7 +14,7 @@
     "Hypothesis": 95,
     "Question": 5,
     "Paper": 172,
-    "Author": 152,
+    "Author": 153,
     "Tension": 18
   },
   "byPredicate": {
@@ -35,10 +35,10 @@
     "mayExplain": 63,
     "derivesFrom": 5,
     "dependsOn": 10,
-    "authoredBy": 210,
+    "authoredBy": 211,
     "tensionWith": 33,
     "wikiLinks": 283,
-    "supports": 229,
-    "pressureTests": 20
+    "supports": 235,
+    "pressureTests": 23
   }
 }

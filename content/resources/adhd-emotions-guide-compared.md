@@ -16,7 +16,7 @@ This page reads [[resources/adhd-emotions-and-relationships-guide|ADHD, Emotions
 
 - The guide is **practice first**. It gives tools, scripts and worksheets, and it is honest about the limits of its research.
 - The notebook is **evidence first**. It keeps facts and interpretation apart, gives verbatim quotes, and records rival explanations.
-- The research numbers in the guide that the notebook can check are **correct**.
+- The research claims in the guide are **correct** wherever they could be checked: against the notebook's own papers, and against the abstracts of the four new ones.
 - The guide **adds** one new idea (mood-congruent memory), two new studies, safety caveats and the most usable worksheets in the collection.
 - The notebook **adds** the conflict research that explains *why* the guide's tools should work, and two cautions the guide does not give.
 
@@ -32,8 +32,10 @@ Each quotation from the guide is verbatim. Its links to the graph are carried as
 | Shaw et al. (2014): several competing explanations; treating ADHD *"may help emotional symptoms"* | Shaw's three models are on record. Moukhtarian et al. (2017): medication helps lability about **half** as much as core symptoms | **Agrees, and the notebook adds the size of the effect** |
 | *"“rejection sensitive dysphoria” is not a formal standalone diagnosis or a universal ADHD symptom"* | `hypothesis:rsd-is-under-evidenced-popular-label`, in [[literature/adhd-and-rejection-sensitivity\|rejection sensitivity]] | **Matches** |
 | *"Do not assume ADHD explains every symptom."* Track sleep, stress and hunger with each trigger | The rival-explanations rule: sleep debt, anxious arousal and low mood are recorded as `confounds` | **Matches.** The guide says it in plain words; the graph makes it a rule |
-| CBT for adult ADHD: a Cochrane review found potential benefit, with evidence quality that varied | Knouse et al. (2017): small-to-medium effects of CBT against control, in [[literature/adhd-interventions\|interventions]] | **Consistent** |
-| DBT-informed group trial (n = 121): executive functioning improved; the emotion-regulation scale *"did not differ significantly at 14 weeks"* | Not in the notebook before now | **New, and important** (see §3). Not yet checked against the paper |
+| CBT for adult ADHD: a Cochrane review found potential benefit, with evidence quality that varied | Knouse et al. (2017): small-to-medium effects of CBT against control, in [[literature/adhd-interventions\|interventions]]. The Cochrane review itself (Lopez et al., 2018; 14 trials, 700 adults): *"There is low-quality evidence that cognitive-behavioural-based treatments may be beneficial for treating adults with ADHD in the short term."* | **Matches** (checked against the abstract) |
+| DBT-informed group trial (n = 121): executive functioning improved; the emotion-regulation scale *"did not differ significantly at 14 weeks"* | Not in the notebook before now | **Matches the trial abstract, with one omission:** scores kept falling after treatment ended (see §3) |
+| Faul & LaBar (2023): a review of mood-induction experiments in healthy people; mood can favour matching memories, can produce false memories, and sometimes the reverse | The abstract: *"MCM is often reported as enhanced accuracy for previously encoded mood-congruent content or preferential recall for mood-congruent autobiographical events, but may also manifest as false memory for mood-congruent lures"*, and it discusses *"instances of mood-incongruent recall that facilitate mood repair"* | **Matches** (checked against the abstract) |
+| Bodalski et al. (2023): 35 studies; factors linked with emotional dysregulation include sex, co-occurring conditions, attachment, strategies and presentation | The abstract: *"Factors such as biological sex, comorbidities, attachment style, using certain emotional regulation strategies, and ADHD subtype tend to be related to emotion dysregulation."* | **Matches** (checked against the abstract) |
 | NICE NG87, recommendations 1.5.15–1.5.18 for adult treatment | Not in the notebook | **Not checked.** NG87 has been updated since 2018, so the numbers may have moved |
 
 The guide also labels its own evidence well. It says Research 3 is based on the abstract only, it calls its ADHD link in Research 2 "a plausible hypothesis", and it states that its exercises are *"educational adaptations, not interventions individually validated by the three primary papers."* That is the same discipline this notebook tries to keep.
@@ -62,7 +64,9 @@ The PAUSE plan and the reflection log are now on the graph as `intervention:paus
 
 **Why two people with ADHD react differently (Bodalski et al., 2023).** A scoping review of 35 studies links emotional dysregulation in adult ADHD to biological sex, co-occurring conditions, attachment, the regulation strategies people use, and ADHD presentation. These are associations, not causes. It is now `hypothesis:emotion-dysregulation-differs-by-person-level-factors`. It fits the notebook's existing finding that the visible conflict signature is concentrated in the combined presentation ([[literature/adhd-and-relationships|relationships]]).
 
-**A skills trial that did not move emotion regulation (Halmøy et al., 2022).** This is the most important addition. The [[literature/adhd-and-emotional-dysregulation|emotional dysregulation]] note concludes that, because medication helps lability only about half as much, skills-based therapy is probably needed alongside it. The guide reports that the one randomised trial of DBT-informed group training improved executive functioning and other outcomes, but *not* its emotion-regulation scale at 14 weeks. If that holds when checked against the paper, the notebook's expectation is less certain than it looked. It is now `hypothesis:skills-training-improves-adhd-emotion-regulation`, status *being-tested*, and `intervention:dbt-skills-group-adult-adhd` is on the graph as an option to discuss.
+**A skills trial that did not move emotion regulation (Halmøy et al., 2022).** This is the most important addition. The [[literature/adhd-and-emotional-dysregulation|emotional dysregulation]] note concludes that, because medication helps lability only about half as much, skills-based therapy is probably needed alongside it. The one randomised trial of DBT-based group training (121 adults, 14 weeks) tested exactly that. It beat usual care on executive function, core ADHD symptoms, depression and quality of life. But on its emotion-regulation scale, one of its two primary outcomes, *"Change on DERS did not differ significantly between the groups after 14 weeks, but scores continued to decrease between end of group-treatment and follow-up."* The guide reports the first half of that sentence and not the second. The second half is hopeful but weak evidence, because by then the comparison group had also been offered the treatment, so there was no control.
+
+So the notebook's expectation is less certain than it looked. Emotion regulation may need longer than 14 weeks to move, or the training may help everything around it more than the emotion itself. It is now `hypothesis:skills-training-improves-adhd-emotion-regulation`, status *being-tested*, and `intervention:dbt-skills-group-adult-adhd` is on the graph as an option to discuss.
 
 **Safety.** The guide says twice that pause exercises and joint work are not the right tool when there is fear, coercion, violence or a risk of harm, and that safety and urgent help come first. The notebook did not say this. It should have.
 
@@ -79,8 +83,8 @@ The PAUSE plan and the reflection log are now on the graph as `intervention:paus
 
 ## 5. Still to check
 
-- The Faul & LaBar, Bodalski and Halmøy papers are registered on the graph from the guide's own summaries. Their abstracts still need to be read, so that verbatim evidence from the papers themselves can replace the guide's wording.
-- The NICE recommendation numbers and the Cochrane review's authors are not yet confirmed.
+- The abstracts of Faul & LaBar, Bodalski, Halmøy and the Cochrane review are now read, and their verbatim evidence is in `interpretive/adhd-emotions-guide-sources.jsonl`. The guide described all four correctly. The full texts are not yet read.
+- The NICE recommendation numbers (1.5.15–1.5.18) are not confirmed. NG87 has been updated since 2018, so they may have moved.
 
 ## Where this leaves the personal case
 
