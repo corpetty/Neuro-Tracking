@@ -1,6 +1,6 @@
 {
   "nodes": 564,
-  "edges": 1672,
+  "edges": 1674,
   "warnings": 0,
   "byNodeType": {
     "Status": 9,
@@ -38,7 +38,7 @@
     "authoredBy": 211,
     "tensionWith": 33,
     "wikiLinks": 283,
-    "supports": 235,
+    "supports": 237,
     "pressureTests": 23
   }
 }

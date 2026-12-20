@@ -16,7 +16,7 @@ This page reads [[resources/adhd-emotions-and-relationships-guide|ADHD, Emotions
 
 - The guide is **practice first**. It gives tools, scripts and worksheets, and it is honest about the limits of its research.
 - The notebook is **evidence first**. It keeps facts and interpretation apart, gives verbatim quotes, and records rival explanations.
-- The research claims in the guide are **correct** wherever they could be checked: against the notebook's own papers, and against the abstracts of the four new ones.
+- The research claims in the guide are **correct** wherever they could be checked: against the notebook's own papers, the abstracts of the four new ones, and the NICE guideline.
 - The guide **adds** one new idea (mood-congruent memory), two new studies, safety caveats and the most usable worksheets in the collection.
 - The notebook **adds** the conflict research that explains *why* the guide's tools should work, and two cautions the guide does not give.
 
@@ -36,7 +36,7 @@ Each quotation from the guide is verbatim. Its links to the graph are carried as
 | DBT-informed group trial (n = 121): executive functioning improved; the emotion-regulation scale *"did not differ significantly at 14 weeks"* | Not in the notebook before now | **Matches the trial abstract, with one omission:** scores kept falling after treatment ended (see §3) |
 | Faul & LaBar (2023): a review of mood-induction experiments in healthy people; mood can favour matching memories, can produce false memories, and sometimes the reverse | The abstract: *"MCM is often reported as enhanced accuracy for previously encoded mood-congruent content or preferential recall for mood-congruent autobiographical events, but may also manifest as false memory for mood-congruent lures"*, and it discusses *"instances of mood-incongruent recall that facilitate mood repair"* | **Matches** (checked against the abstract) |
 | Bodalski et al. (2023): 35 studies; factors linked with emotional dysregulation include sex, co-occurring conditions, attachment, strategies and presentation | The abstract: *"Factors such as biological sex, comorbidities, attachment style, using certain emotional regulation strategies, and ADHD subtype tend to be related to emotion dysregulation."* | **Matches** (checked against the abstract) |
-| NICE NG87, recommendations 1.5.15–1.5.18 for adult treatment | Not in the notebook | **Not checked.** NG87 has been updated since 2018, so the numbers may have moved |
+| NICE NG87, recommendations 1.5.15–1.5.18 for adult treatment | Checked on nice.org.uk (guideline last updated 24 November 2026): 1.5.15–1.5.18 are exactly the adult recommendations. Medication comes first once environmental changes are not enough. Non-drug treatment is for people who decline, cannot tolerate or do not benefit from medication, or is added when impairment remains: *"Consider non-pharmacological treatment in combination with medication for adults with ADHD who have benefited from medication but whose symptoms are still causing a significant impairment in at least one domain."* | **Matches** |
 
 The guide also labels its own evidence well. It says Research 3 is based on the abstract only, it calls its ADHD link in Research 2 "a plausible hypothesis", and it states that its exercises are *"educational adaptations, not interventions individually validated by the three primary papers."* That is the same discipline this notebook tries to keep.
 
@@ -84,7 +84,7 @@ So the notebook's expectation is less certain than it looked. Emotion regulation
 ## 5. Still to check
 
 - The abstracts of Faul & LaBar, Bodalski, Halmøy and the Cochrane review are now read, and their verbatim evidence is in `interpretive/adhd-emotions-guide-sources.jsonl`. The guide described all four correctly. The full texts are not yet read.
-- The NICE recommendation numbers (1.5.15–1.5.18) are not confirmed. NG87 has been updated since 2018, so they may have moved.
+- The NICE NG87 recommendation numbers are confirmed (see the table in §1).
 
 ## Where this leaves the personal case
 
