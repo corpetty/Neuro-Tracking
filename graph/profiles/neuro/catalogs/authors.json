@@ -145,5 +145,11 @@
   {"id": "author:oliver-john", "label": "Oliver P. John"},
   {"id": "author:james-gross", "label": "James J. Gross"},
   {"id": "author:emily-butler", "label": "Emily A. Butler"},
-  {"id": "author:eli-finkel", "label": "Eli J. Finkel"}
+  {"id": "author:eli-finkel", "label": "Eli J. Finkel"},
+  {"id": "author:lauren-faul", "label": "Lauren Faul"},
+  {"id": "author:kevin-labar", "label": "Kevin S. LaBar"},
+  {"id": "author:elizabeth-bodalski", "label": "Elizabeth A. Bodalski"},
+  {"id": "author:kate-flory", "label": "Kate Flory"},
+  {"id": "author:anne-halmoy", "label": "Anne Halmøy"},
+  {"id": "author:pablo-lopez", "label": "Pablo L. Lopez"}
 ]

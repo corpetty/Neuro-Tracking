@@ -9,6 +9,9 @@ tags:
   - literature-review
 ---
 
+> [!tip] Practical companion
+> For tools rather than evidence, see [[resources/adhd-emotions-and-relationships-guide|ADHD, Emotions and Relationships — A Practical Guide]] and [[resources/adhd-emotions-guide-compared|how it compares with this notebook]].
+
 The costs of ADHD are not only internal. They land on the people closest — partners who feel unheard or over-relied-on, arguments that escalate faster than they should, forgotten commitments read as not caring, and — less discussed — strain in the bedroom and a slow erosion of intimacy. This note is a full review of what the research shows about ADHD and relationships: how big the effect is and across which relationships, *what* about ADHD does the damage, where the honest counter-evidence sits, and what — if anything — can be done. Every quotation below is verbatim from the cited source and is carried as an evidence triple in `interpretive/adhd-and-relationships.jsonl`. Nothing here is a diagnosis; it is the outcome literature, read against a single positive screen.
 
 ## 1. The size of the effect — across couple, family, and the life course
