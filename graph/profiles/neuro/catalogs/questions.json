@@ -33,5 +33,7 @@
     "summary": "Reviews note the couple-level impairment is well documented but that little research identifies the factors that would strengthen or repair these relationships, so couple- and emotion-regulation-focused intervention evidence is thin — leaving 'treat the emotional-regulation piece' better supported in principle than in trials.",
     "status": "open",
     "nextStep": "Raise relationship strain and the emotion-regulation route explicitly at an evaluation; consider couple-oriented or emotion-regulation-focused support alongside standard treatment."
-  }
+  },
+  {"id": "question:qbtest-clinician-interpretation", "label": "What does the clinician conclude from the QbTest scores together with the interview and history?", "summary": "The printout gives Q-scores only. How the clinician weighs elevated activity against typical attention and impulsivity, alongside the positive ASRS screen, is the open step.", "status": "open", "nextStep": "Add the written report when it arrives; ask for the raw figures and how much weight the activity score carries."},
+  {"id": "question:qbtest-activity-trait-or-state", "label": "Is the elevated QbTest activity a trait, or the state of that day?", "summary": "One run cannot separate a stable motor pattern from test-day anxiety, tiredness or caffeine.", "status": "open", "nextStep": "Repeat the open attention test several times at home with sleep, caffeine and time of day logged, and watch the activity measures across runs."}
 ]

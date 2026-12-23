@@ -6,7 +6,8 @@ tags:
   - index
 ---
 
-Practical material for other people to read and use. Each resource is given in full, with the original file to download, and with a page that compares it with the evidence in this notebook. None of it is medical advice.
+Practical material for other people to read and use, given in full and linked to the evidence in this notebook where it makes claims. None of it is medical advice.
 
 - [[resources/adhd-emotions-and-relationships-guide|ADHD, Emotions and Relationships — A Practical Guide]]: an 11-page self-help guide on emotional regulation, mood and memory, conflict, repair and finding professional help, with a PAUSE plan, a thought record, a two-week plan and a printable reflection log. Compiled by my mother with ChatGPT.
   - [[resources/adhd-emotions-guide-compared|How the guide compares with this notebook]]: where the two agree, what each one adds, and which claims are still unchecked.
+- [[resources/clinic-resource-list|ADHD resource list from an attention clinic]]: a one-page handout of ADHD websites, study tools, apps and camps, transcribed as printed. Much of it is for children and parents.

@@ -19,7 +19,8 @@
     "label": "Continuous performance test (CPT / QbTest)",
     "kind": "behavioural task",
     "summary": "Sustained-attention task requiring responses to targets and withholding to non-targets over a long, monotonous session. Indexes vigilance, inhibition and reaction-time variability; sensitive to ADHD but not diagnostically specific.",
-    "measures": ["mechanism:sustained-attention", "mechanism:reaction-time-variability", "mechanism:response-inhibition"]
+    "measures": ["mechanism:sustained-attention", "mechanism:reaction-time-variability", "mechanism:response-inhibition"],
+    "administeredIn": ["session:2026-12-08-qbtest"]
   },
   {
     "id": "instrument:stop-signal-task",

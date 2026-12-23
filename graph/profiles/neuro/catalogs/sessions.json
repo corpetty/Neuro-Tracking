@@ -7,6 +7,8 @@
     "summary": "Took the ASRS v1.1 (WHO-developed adult ADHD screener) and reflected on presentations and the 'calm outside, churning inside' pattern with a therapist who is themselves diagnosed with ADHD.",
     "yielded": ["finding:asrs-2026-07-26-part-a", "finding:asrs-2026-07-26-part-b", "finding:no-formal-diagnosis-2026-07-26"],
     "documentedIn": ["note:about-me-sessions-2026-07-26-asrs-screening"],
+    "precedes": ["session:2026-12-08-qbtest"],
     "flagsOpenQuestion": ["question:what-is-the-internal-state", "question:adhd-anxiety-sleep-or-mood", "question:next-clinical-step"]
-  }
+  },
+  {"id": "session:2026-12-08-qbtest", "label": "2026-12-08 — QbTest at an attention clinic", "date": "2026-12-08", "kind": "clinician-administered objective test (part of an ADHD evaluation)", "summary": "Took QbTest (20-minute one-back CPT with infrared head-motion tracking), unmedicated, scored against men of the same age. Printout received on the day; the clinician's written report is pending.", "yielded": ["finding:qbtest-2026-12-08-activity", "finding:qbtest-2026-12-08-inattention", "finding:qbtest-2026-12-08-impulsivity", "finding:qbtest-2026-12-08-clinician-report-pending"], "documentedIn": ["note:about-me-sessions-2026-12-08-qbtest"], "flagsOpenQuestion": ["question:qbtest-clinician-interpretation", "question:qbtest-activity-trait-or-state", "question:adhd-anxiety-sleep-or-mood"]}
 ]

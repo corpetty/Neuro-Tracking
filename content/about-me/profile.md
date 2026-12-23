@@ -31,4 +31,4 @@ A self-administered ADHD screen (ASRS v1.1) came back positive, and conversation
 - Current experiences: [[about-me/symptoms|Symptom log]]
 - Clinical findings: [[about-me/diagnostics|Diagnostic history]]
 - Research links: [[about-me/connections|Literature connections]]
-- Session notes: [[about-me/sessions/2026-07-26-asrs-screening|ASRS v1.1 screening & reflection]]
+- Session notes: [[about-me/sessions/2026-07-26-asrs-screening|ASRS v1.1 screening & reflection]], [[about-me/sessions/2026-12-08-qbtest|QbTest at a clinic]]
