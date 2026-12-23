@@ -46,7 +46,7 @@
     "summary": "Chronic anxious arousal produces internal churn that is phenomenologically near-identical to internal hyperactivity, and frequently co-occurs with ADHD. The single most important thing to rule out here.",
     "definedIn": ["note:about-me-connections"],
     "mayExplain": ["symptom:internal-restlessness"],
-    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd", "hypothesis:mood-congruent-recall-narrows-conflict-perspective", "hypothesis:emotion-dysregulation-differs-by-person-level-factors", "hypothesis:qbtest-activity-reflects-hyperactive-axis"]
+    "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd", "hypothesis:mood-congruent-recall-narrows-conflict-perspective", "hypothesis:emotion-dysregulation-differs-by-person-level-factors", "hypothesis:qbtest-activity-reflects-hyperactive-axis", "hypothesis:qbtest-attention-reflects-hyperfocus"]
   },
   {
     "id": "mechanism:sleep-debt",
@@ -90,7 +90,8 @@
     "label": "Arousal / state regulation",
     "summary": "Regulation of physiological and cognitive arousal. The axis ADHD shares most with its mimics — anxiety, sleep debt and mood all perturb it, which is why they overlap ADHD at the phenotype. The cognitive-energetic model defines its energetic pools as responsive to stress, sleep and noise, so the overlap is by construction; the putatively ADHD-specific part is the regulation, evidenced by condition-dependence.",
     "definedIn": ["note:dimensions-arousal-and-mind-wandering"],
-    "mayExplain": ["symptom:inattention", "symptom:internal-restlessness"]
+    "mayExplain": ["symptom:inattention", "symptom:internal-restlessness"],
+    "confounds": ["hypothesis:qbtest-attention-reflects-hyperfocus"]
   },
   {
     "id": "mechanism:excessive-mind-wandering",
