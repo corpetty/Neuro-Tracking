@@ -62,4 +62,4 @@ Everything runs in the browser. Camera frames go to a face detector (MediaPipe, 
 
 ## Why this exists
 
-I took QbTest in December 2026 and will get the results on 2026-12-15. Once they arrive, the plan is to run this test under similar conditions and compare the raw figures. That's a single informal data point, not a validation.
+I took QbTest in December 2026. The [[about-me/sessions/2026-12-08-qbtest|results]] were mixed: activity Q = 1.7, above the cut-off, but inattention and impulsivity on the typical side of average. The printout gives Q-scores only, not the raw figures, so a direct comparison with this test waits for the clinician's full report. Meanwhile, the useful next step is to run this test several times under logged conditions and see whether the movement stays high from day to day. That is a single informal data point, not a validation.

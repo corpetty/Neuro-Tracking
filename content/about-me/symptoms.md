@@ -12,13 +12,14 @@ Add a row per symptom; group with the domain column. Link symptoms to relevant p
 
 | Symptom | Domain | Onset | Frequency / severity | Triggers / patterns | Notes |
 |---|---|---|---|---|---|
-| Disruptive internal state — "calm outside, churning inside" | Hyperactivity-impulsivity (internal) | <!-- approx --> | Ongoing | <!-- --> | Outwardly calm/not fidgety, but a racing, unsettled mind — the "driven by a motor" item experienced mentally. Classic often-missed inattentive-presentation pattern. **Overlaps with anxiety** — source not yet established. |
-| Attention / inattentive pattern | Cognitive — inattention | <!-- approx --> | <!-- --> | <!-- --> | Consistent with a positive ASRS Part A (4/6) and leaning toward the inattentive presentation. |
+| Disruptive internal state — "calm outside, churning inside" | Hyperactivity-impulsivity (internal) | <!-- approx --> | Ongoing | <!-- --> | Outwardly calm/not fidgety, but a racing, unsettled mind — the "driven by a motor" item experienced mentally. Classic often-missed inattentive-presentation pattern. **Overlaps with anxiety** — source not yet established. **But:** QbTest (2026-12-08) measured more head movement than 95% of the reference group, so "not fidgety" may not hold on a measure. |
+| Attention / inattentive pattern | Cognitive — inattention | <!-- approx --> | <!-- --> | <!-- --> | Consistent with a positive ASRS Part A (4/6) and leaning toward the inattentive presentation. On QbTest (2026-12-08) attention was on the typical side of average (Q = −0.7): a task and a questionnaire measure different things. |
 | <!-- add more as you notice them --> |  |  |  |  |  |
 
 ## Timeline / changes
 
 - **2026-07-26** — Took the ASRS v1.1 (positive screen). Reflected on the internal-restlessness pattern; see [[about-me/sessions/2026-07-26-asrs-screening|session note]].
+- **2026-12-08** — Took QbTest at an attention clinic. Activity above the cut-off; inattention and impulsivity on the typical side. See [[about-me/sessions/2026-12-08-qbtest|session note]].
 
 ## Open question to journal on
 
