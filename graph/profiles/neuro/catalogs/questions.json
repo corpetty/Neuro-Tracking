@@ -9,7 +9,7 @@
   {
     "id": "question:adhd-anxiety-sleep-or-mood",
     "label": "Is the internal restlessness driven by ADHD, anxiety, sleep, mood, or a combination?",
-    "summary": "The differential. A good evaluator traces the symptom to its source rather than assuming the ADHD thread.",
+    "summary": "The differential. A good evaluator traces the symptom to its source rather than assuming the ADHD thread. Update 2026-12-15: the clinician diagnosed both ADHD and an anxiety disorder; Epworth 11 keeps sleep live; which one drives the internal state is still open.",
     "status": "open",
     "nextStep": "Bring the differential explicitly to the evaluation; don't let it collapse into a single label."
   },
@@ -24,8 +24,8 @@
     "id": "question:next-clinical-step",
     "label": "What is the right next clinical step, and with whom?",
     "summary": "GP referral, psychologist, or psychiatrist — and what to bring to make the appointment productive.",
-    "status": "open",
-    "nextStep": "Draft a one-page summary for a clinician from the diagnostics note and the symptom log."
+    "status": "resolved",
+    "nextStep": "Resolved: evaluated at an attention clinic (2026-12-08 QbTest, 2026-12-15 evaluation); follow-up is with the primary care doctor and therapist."
   },
   {
     "id": "question:adhd-relationship-intervention-efficacy",
@@ -34,6 +34,8 @@
     "status": "open",
     "nextStep": "Raise relationship strain and the emotion-regulation route explicitly at an evaluation; consider couple-oriented or emotion-regulation-focused support alongside standard treatment."
   },
-  {"id": "question:qbtest-clinician-interpretation", "label": "What does the clinician conclude from the QbTest scores together with the interview and history?", "summary": "The printout gives Q-scores only. How the clinician weighs elevated activity against typical attention and impulsivity, alongside the positive ASRS screen, is the open step. Partly answered in conversation: she reads the attention scores as hyperfocus and the movement as higher but 'not wild'; the written report should give the basis.", "status": "open", "nextStep": "Add the written report when it arrives; ask for the raw figures and how much weight the activity score carries."},
-  {"id": "question:qbtest-activity-trait-or-state", "label": "Is the elevated QbTest activity a trait, or the state of that day?", "summary": "One run cannot separate a stable motor pattern from test-day anxiety, tiredness or caffeine.", "status": "open", "nextStep": "Repeat the open attention test several times at home with sleep, caffeine and time of day logged, and watch the activity measures across runs."}
+  {"id": "question:qbtest-clinician-interpretation", "label": "What does the clinician conclude from the QbTest scores together with the interview and history?", "summary": "The printout gives Q-scores only. How the clinician weighs elevated activity against typical attention and impulsivity, alongside the positive ASRS screen, is the open step. Partly answered in conversation: she reads the attention scores as hyperfocus and the movement as higher but 'not wild'; the written report should give the basis.", "status": "resolved", "nextStep": "Resolved by the written report (2026-12-30): borderline hyperactivity, normal attention read as a hyperfocus pattern, ADHD diagnosed from history and rating scales."},
+  {"id": "question:qbtest-activity-trait-or-state", "label": "Is the elevated QbTest activity a trait, or the state of that day?", "summary": "One run cannot separate a stable motor pattern from test-day anxiety, tiredness or caffeine.", "status": "open", "nextStep": "Repeat the open attention test several times at home with sleep, caffeine and time of day logged, and watch the activity measures across runs."},
+  {"id": "question:social-anxiety-basis", "label": "What is the 'social anxiety' diagnosis based on, given no fear of performing or evaluation?", "summary": "The assessment describes masking, hypervigilance to social cues, sensory sensitivity and recovery time, codes unspecified anxiety (F41.9), and used no social-anxiety scale. The classic fear-of-evaluation picture is absent by self-report.", "status": "open", "nextStep": "Ask the clinician whether it is firm or provisional and which examples drove it; log concrete social situations in the meantime."},
+  {"id": "question:structured-autism-assessment", "label": "Would a structured autism assessment add anything to the clinician's judgment?", "summary": "Autism was judged 'not supported' on clinical impression (strong reading of social cues and reciprocity); masking, sensory sensitivity and social recovery time overlap autistic features, and no structured assessment is listed.", "status": "open", "nextStep": "Decide only if the overlap keeps feeling unexplained; ask the clinician or primary care doctor what a structured assessment would add."}
 ]

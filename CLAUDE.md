@@ -15,7 +15,7 @@ make context CENTER=<node-id> ARGS="--hop=1"
 make catalog                             # the closed-world list of valid ids
 ```
 
-Useful centers: `note:about-me-symptoms`, `session:2026-07-26-asrs-screening`,
+Useful centers: `note:about-me-symptoms`, `session:2026-07-26-asrs-screening`, `session:2026-12-15-evaluation`,
 `hypothesis:adhd-explains-internal-restlessness`, `paper:horvath-2026-adhd-traits`.
 A bundle carries the case facts, the hypotheses with their verbatim source quotes,
 the rival explanations, the open questions and the tensions — and nothing else.
@@ -39,8 +39,13 @@ the rival explanations, the open questions and the tensions — and nothing else
 - **Facts and interpretation stay separate.** What happened goes in `sessions.json` /
   `findings.json` / `symptoms.json`. What it might mean goes in `hypotheses.json` /
   `mechanisms.json`, connected with `mayExplain` — which always means *might*.
-- **Never write a diagnosis.** There is no formal diagnosis on record; there is one
-  positive ASRS v1.1 screen. Everything downstream of it is hypothesis.
+- **Never write a diagnosis.** The clinician's diagnoses (2026-12-15: ADHD, inattentive/
+  executive features; anxiety disorder, unspecified) are recorded as `finding:` nodes, in
+  her words. Never add a diagnosis of your own, and keep everything about what they mean
+  as hypothesis.
+- **Keep private details off the site.** The about-me notes are public. Leave out
+  identifiers, family history, family situation, substance use, medication, earlier health
+  history and suicide-screening items, as agreed when the evaluation report was added.
 - **Rival explanations are mandatory.** Any personal hypothesis needs `confounds`
   edges from the mechanisms that would produce the same observation (anxiety, sleep
   debt, mood). The context bundle flags a hypothesis whose rivals aren't ruled out.

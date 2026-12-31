@@ -23,5 +23,8 @@
     "summary": "Endorsed on the ASRS; the axis the Horváth paper probes directly via response inhibition.",
     "observedIn": ["session:2026-07-26-asrs-screening"],
     "documentedIn": ["note:about-me-symptoms"]
-  }
+  },
+  {"id": "symptom:social-masking-and-effort", "label": "Social effort and masking — performing normalcy, close watching of social cues, needing recovery time", "domain": "social / anxiety", "summary": "Lifelong sense of being socially different and not fully known; masking and hypervigilance to social cues; social contact effortful and taxing, with a need for time alone afterwards. No fear of public speaking, parties or performing. Reported in the clinical interview.", "observedIn": ["session:2026-12-15-evaluation"], "documentedIn": ["note:about-me-symptoms"]},
+  {"id": "symptom:sensory-auditory-sensitivity", "label": "Sensory / auditory processing sensitivity", "domain": "sensory", "summary": "Sensitivity to sensory and auditory input and overstimulation by busy social settings, noted in the clinical assessment.", "observedIn": ["session:2026-12-15-evaluation"], "documentedIn": ["note:about-me-symptoms"]},
+  {"id": "symptom:emotional-reactivity-to-rejection", "label": "Emotional reactivity to perceived rejection — strong reactions, replaying conversations", "domain": "emotional regulation", "summary": "Pronounced emotional reactions to perceived rejection, replaying conversations and scenarios, and difficulty regulating emotion under current stress. Reported in the clinical interview; NPQ 'my moods change quickly' rated severe.", "observedIn": ["session:2026-12-15-evaluation"], "documentedIn": ["note:about-me-symptoms"]}
 ]

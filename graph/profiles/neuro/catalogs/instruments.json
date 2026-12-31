@@ -5,7 +5,7 @@
     "kind": "self-report screener",
     "summary": "18-item WHO-developed screener. Part A (6 items, cutoff ≥4) determines the screen; Part B (12 items) characterises symptom load. Deliberately tuned for sensitivity, so a positive screen is a reason to evaluate, not a diagnosis.",
     "measures": ["symptom:inattention", "symptom:internal-restlessness", "symptom:impulsivity"],
-    "administeredIn": ["session:2026-07-26-asrs-screening"]
+    "administeredIn": ["session:2026-07-26-asrs-screening", "session:2026-12-15-evaluation"]
   },
   {
     "id": "instrument:cognitive-tradeoff-task",
@@ -84,5 +84,8 @@
     "kind": "structured diagnostic interview",
     "summary": "Structured clinical interview that walks each DSM ADHD symptom across childhood and adulthood with concrete real-life examples, designed to be supplemented by a collateral informant. The instrument a full evaluation uses — distinct from the ASRS screen — though still a clinician tool, not a stand-alone test.",
     "measures": ["symptom:inattention", "symptom:impulsivity", "symptom:internal-restlessness"]
-  }
+  },
+  {"id": "instrument:npq-sf45", "label": "NeuroPsych Questionnaire (NPQ SF-45)", "kind": "self-report symptom questionnaire", "summary": "45-item questionnaire (CNS Vital Signs) scoring symptom domains — attention, memory, impulsivity, anxiety, panic, depression, mood stability, sleep, fatigue and others — on a 0–300 scale. Not diagnostic; scores reflect the intensity of reported symptoms.", "measures": ["symptom:inattention", "mechanism:anxiety-arousal", "mechanism:mood-disturbance", "mechanism:emotional-dysregulation"], "administeredIn": ["session:2026-12-15-evaluation"]},
+  {"id": "instrument:epworth-sleepiness-scale", "label": "Epworth Sleepiness Scale (ESS)", "kind": "self-report scale", "summary": "Eight situations rated for chance of dozing; 0–24. The administered form treats 9 or more as warranting a sleep specialist's advice.", "measures": ["mechanism:sleep-debt"], "administeredIn": ["session:2026-12-15-evaluation"]},
+  {"id": "instrument:ocd-a", "label": "Adult OCD Inventory (OCD-A SF-20)", "kind": "self-report questionnaire", "summary": "20 items on obsessive-compulsive habits and feelings, scored to a 0–300 mean (75–149 mild).", "administeredIn": ["session:2026-12-15-evaluation"]}
 ]

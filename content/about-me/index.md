@@ -9,7 +9,7 @@ tags:
 This section is a personal working notebook: who I am, what I'm experiencing, what clinicians have found, and how the papers in [[literature/index|Literature]] might relate. It's a place to think in public and connect research to lived experience.
 
 > [!warning] Not medical advice
-> These are my own notes for organizing my thinking and conversations with clinicians. Nothing here is a diagnosis or medical advice, and links drawn to research are hypotheses to explore — not conclusions. Where I am right now: a positive ADHD *screen* (ASRS v1.1) and a QbTest result from a clinical evaluation, with the clinician's report still pending.
+> These are my own notes for organizing my thinking and conversations with clinicians. Nothing here is a diagnosis or medical advice, and links drawn to research are hypotheses to explore — not conclusions. Where I am right now: a clinician diagnosed ADHD (inattentive/executive features) and an anxiety disorder in December 2026. What those diagnoses *mean* for the questions in this notebook is still worked through as hypotheses.
 
 ## Pages
 
@@ -22,6 +22,7 @@ This section is a personal working notebook: who I am, what I'm experiencing, wh
 
 - [[about-me/sessions/2026-07-26-asrs-screening|2026-07-26 — ASRS v1.1 screening & reflection]]
 - [[about-me/sessions/2026-12-08-qbtest|2026-12-08 — QbTest at a clinic]]
+- [[about-me/sessions/2026-12-15-evaluation|2026-12-15 — Clinical evaluation and diagnosis]]
 
 ## How I use this section
 
