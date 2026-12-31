@@ -52,6 +52,9 @@ None of these is a lab test, and Katzman et al.'s (2017) pragmatic guidance is t
 
 This note does not break the central tension; it sharpens what would break it. The overlap is real (§1) and even shares a mechanism (§2), so no amount of introspecting on *how bad* the internal state feels will separate the two. The information that would is structural (§4): the age of onset, whether the pattern tracks stressors, and above all whether it is present when calm. Those are the things worth pinning down before an evaluation — they connect directly to the still-open `question:what-is-the-internal-state` and feed the concrete summary a clinician needs (`question:next-clinical-step`). This complements the phenomenology in [[literature/internal-restlessness-and-cognitive-disengagement|Internal restlessness & cognitive disengagement]] and the mechanism-level argument in [[dimensions/arousal-and-mind-wandering|Arousal, state regulation, and mind-wandering]].
 
+**Update, 2026-12-15.** The clinician diagnosed both ADHD and an anxiety disorder, unspecified, which she describes as social anxiety with masking. So the answer to "ADHD or anxiety?" was "both", as §1 predicts. The structural questions in §4 still matter, because a diagnosis of both does not say which one drives the internal state. See the [[about-me/sessions/2026-12-15-evaluation|evaluation]].
+
+
 ## References
 
 - Jarrett, M. A., & Ollendick, T. H. (2008). A conceptual review of the comorbidity of attention-deficit/hyperactivity disorder and anxiety: implications for future research and practice. *Clinical Psychology Review, 28*(7), 1266–1280. doi:10.1016/j.cpr.2008.05.004

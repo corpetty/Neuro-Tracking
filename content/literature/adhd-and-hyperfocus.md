@@ -31,6 +31,9 @@ But the honest caveats are large. Ashinoff & Abu-Akel (2021) — the critical re
 - **It is not diagnostic.** Hyperfocus occurs in autism, schizophrenia and the general population (§3), so its presence neither confirms ADHD nor distinguishes it from the [[literature/autism-and-adhd|autism overlap]] or anything else — it describes, like the other transdiagnostic features in this notebook.
 - **Worth reporting as experience.** If bouts of lose-track-of-time absorption (and difficulty being pulled out of them) are part of the pattern, they belong in an [[literature/adult-adhd-assessment|evaluation]] as lived experience — one more piece of the attention-regulation picture, not a test result and not a verdict.
 
+**Update, 2026-12-15.** The clinician's diagnosis describes the QbTest attention result as a *"borderline hyperfocus pattern"*, and the interview records hyperfocus on topics of interest. The QbTest observer, however, marked the test as boring, difficult and tiring. That fits the absorption described in §1 for interesting topics, but it is a poor fit for a monotonous test. See the [[about-me/sessions/2026-12-15-evaluation|evaluation]].
+
+
 ## References
 
 - Ashinoff, B. K., & Abu-Akel, A. (2021). Hyperfocus: the forgotten frontier of attention. *Psychological Research, 85*(1), 1–19. doi:10.1007/s00426-019-01245-8

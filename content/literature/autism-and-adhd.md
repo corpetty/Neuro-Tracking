@@ -37,6 +37,9 @@ Sections 2 and 3 pull in opposite directions, and that is the point (`tension:ad
 
 For this case the takeaway is modest but real. There are no reported autistic traits, so ASD is not an active hypothesis here. But two things follow from the overlap. First, the shared executive- and attention-related impairments mean that some of what reads as ADHD-flavoured inattention is not unique to ADHD, which is one more reason a screen is not a diagnosis ([[literature/adult-adhd-assessment|the adult assessment]]). Second, a thorough evaluation should at least register whether any social-communication pattern is present, precisely because DSM-5 now allows both to be recognised where both are there. This rounds out the differential alongside anxiety, sleep, mood, and cognitive disengagement rather than adding a new front-runner.
 
+**Update, 2026-12-15.** The statement above that there are no reported autistic traits is no longer quite true. The [[about-me/sessions/2026-12-15-evaluation|evaluation]] recorded masking, sensory/auditory sensitivity and a need for recovery time after social contact, which overlap autistic features. The clinician judged autism *"not supported"*, because of a strong recognition of social cues and social reciprocity, and explained the features by social anxiety, ADHD traits and cognitive style. No structured autism assessment is listed, so the question stays open (`question:structured-autism-assessment`), not active as a hypothesis.
+
+
 ## References
 
 - Antshel, K. M., & Russo, N. (2019). Autism Spectrum Disorders and ADHD: Overlapping Phenomenology, Diagnostic Issues, and Treatment Considerations. *Current Psychiatry Reports, 21*(5), 34. doi:10.1007/s11920-019-1020-5

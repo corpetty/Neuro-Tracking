@@ -39,6 +39,9 @@ The practical consequences are concrete and mostly agree with the [[literature/a
 - **The direction is itself informative.** If inattention tracks nights of poor sleep, that favours the mimic reading; if the clock is chronically delayed and symptoms persist even after adequate sleep, that points toward ADHD with a circadian component.
 - **It does not collapse the differential.** As with [[literature/adhd-and-anxiety|anxiety]], sleep both overlaps ADHD and can be part of it, so no single night's data settles the question — the structural evidence still carries the diagnosis.
 
+**Update, 2026-12-15.** The Epworth Sleepiness Scale at the [[about-me/sessions/2026-12-15-evaluation|evaluation]] was **11**, above the form's own threshold of 9 for a sleep specialist's advice, and the NPQ rated restless sleep as a moderate problem. Sleep is no longer uncharacterised: daytime sleepiness is raised, so sleep debt stays a live rival and a target in its own right.
+
+
 ## References
 
 - Bijlenga, D., Vollebregt, M. A., Kooij, J. J. S., & Arns, M. (2019). The role of the circadian system in the etiology and pathophysiology of ADHD: time to redefine ADHD? *ADHD Attention Deficit and Hyperactivity Disorders, 11*(1), 5–19. doi:10.1007/s12402-018-0271-z

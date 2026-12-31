@@ -100,9 +100,10 @@ This literature locates the fix inside the rejection-sensitive person: regulate,
 
 ## Where this leaves the personal case
 
-- **Conditional.** Rejection-related pain in conflict is *not* currently on the record ([[about-me/symptoms|symptom log]]). This note is a toolkit to have ready, not a finding about me.
+- **Now on the record.** The 2026-12-15 [[about-me/sessions/2026-12-15-evaluation|evaluation]] noted emotional reactivity and rejection sensitivity, with strong reactions to perceived rejection and replaying of conversations. So this playbook is no longer only something to have ready. *(Earlier text, kept for the record:* rejection-related pain in conflict was *not* on the record ([[about-me/symptoms|symptom log]]).*)* This note is a toolkit to have ready, not a finding about me.
 - **If it shows up, log it as experience.** Note what triggered it, how fast it escalated, how long recovery took, and the sleep, anxiety and mood context. That record is what separates the loop described here from its rivals, and it is what a clinician at an [[literature/adult-adhd-assessment|evaluation]] can use.
 - **The pre-agreed pause and the post-conflict reappraisal are low-risk to try**, with or without an ADHD diagnosis, and their evidence base does not depend on one.
+
 
 ## References
 

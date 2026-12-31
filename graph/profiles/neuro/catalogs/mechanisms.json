@@ -45,7 +45,7 @@
     "label": "Anxiety-driven arousal",
     "summary": "Chronic anxious arousal produces internal churn that is phenomenologically near-identical to internal hyperactivity, and frequently co-occurs with ADHD. The single most important thing to rule out here.",
     "definedIn": ["note:about-me-connections"],
-    "mayExplain": ["symptom:internal-restlessness"],
+    "mayExplain": ["symptom:internal-restlessness", "symptom:social-masking-and-effort"],
     "confounds": ["hypothesis:adhd-explains-internal-restlessness", "hypothesis:rs-conflict-tools-transfer-to-adhd", "hypothesis:mood-congruent-recall-narrows-conflict-perspective", "hypothesis:emotion-dysregulation-differs-by-person-level-factors", "hypothesis:qbtest-activity-reflects-hyperactive-axis", "hypothesis:qbtest-attention-reflects-hyperfocus"]
   },
   {
@@ -129,7 +129,7 @@
     "label": "Emotional dysregulation",
     "summary": "Difficulty modulating emotional responses — lability, low frustration tolerance, quick temper, slow return to baseline. Prevalent across the ADHD lifespan and a major driver of impairment, proposed to arise from deficits in attention to emotional stimuli. It overlaps anxiety and mood by construction, so it both deepens the ADHD phenotype and blurs the boundary with the mimics; whether it is core to ADHD or a distinct dimension is unsettled.",
     "definedIn": ["note:literature-adhd-and-anxiety"],
-    "mayExplain": ["symptom:internal-restlessness"]
+    "mayExplain": ["symptom:internal-restlessness", "symptom:emotional-reactivity-to-rejection"]
   },
   {
     "id": "mechanism:default-mode-interference",
@@ -165,7 +165,7 @@
     "summary": "A cognitive-affective disposition to anxiously expect, readily perceive, and overreact to social rejection or criticism. A validated general-psychology construct (not ADHD-specific), studied across depression, anxiety and personality disorders; in ADHD it is treated as a facet of emotional dysregulation. Distinct from the popular label 'rejection sensitive dysphoria', which names the same experience but lacks the construct's evidence base.",
     "definedIn": ["note:literature-adhd-and-rejection-sensitivity"],
     "derivesFrom": ["mechanism:emotional-dysregulation"],
-    "mayExplain": ["symptom:internal-restlessness"]
+    "mayExplain": ["symptom:internal-restlessness", "symptom:emotional-reactivity-to-rejection"]
   },
   {
     "id": "mechanism:hyperfocus",
@@ -186,7 +186,7 @@
     "label": "Atypical sensory processing (hyper-/hyposensitivity)",
     "summary": "Over- or under-responsiveness to sensory input — sound, light, texture, touch — and difficulty modulating it. Elevated in ADHD in both directions (hyper and hypo), dimensionally related to ADHD trait level, and present irrespective of autistic symptoms, though it is also a core feature of autism and thus not specific. A plausible contributor to distractibility and to sensory-driven restlessness.",
     "definedIn": ["note:literature-adhd-and-sensory-sensitivity"],
-    "mayExplain": ["symptom:inattention", "symptom:internal-restlessness"]
+    "mayExplain": ["symptom:inattention", "symptom:internal-restlessness", "symptom:sensory-auditory-sensitivity"]
   },
   {
     "id": "mechanism:low-self-esteem",
