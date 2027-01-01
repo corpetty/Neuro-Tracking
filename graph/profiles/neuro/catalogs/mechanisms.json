@@ -193,5 +193,6 @@
     "label": "Low self-esteem / negative self-concept",
     "summary": "A negative view of one's own worth and abilities, lower across the ADHD lifespan and on all measured domains. Understood as accumulated rather than intrinsic — built from years of negative feedback, criticism and underperformance — which makes it a plausible link in the demoralization pathway toward depression, and, importantly, remediable rather than fixed.",
     "definedIn": ["note:literature-adhd-and-self-esteem"]
-  }
+  },
+  {"id": "mechanism:trauma-related-stress", "label": "Trauma-related stress", "summary": "Lasting hyperarousal and poor concentration after overwhelming events can look like inattention and restlessness, and can occur together with ADHD. Listed as a standard item on the differential, not as a statement about the author.", "definedIn": ["note:literature-adhd-trauma-and-distress"], "confounds": ["hypothesis:adhd-explains-internal-restlessness"]}
 ]

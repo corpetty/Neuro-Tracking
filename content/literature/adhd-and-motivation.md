@@ -23,6 +23,8 @@ The same difference shows up in how reward shapes behaviour. Luman et al.'s (200
 
 Put together, these say the ADHD performance gap is not a fixed inability but a *reward-dependence*. Performance rises with interest, urgency, novelty and reward, and falls without them — which is exactly why the same person can lose a weekend to an absorbing project ([[literature/adhd-and-hyperfocus|hyperfocus]]) and be unable to start a dull ten-minute form. Morsink et al. (2017) add nuance from the inside: *"[i]ndividuals with ADHD appear to respond differently to incentives than their peers. This could be due to a general altered sensitivity to reinforcers."* The felt "I can only do things I find interesting" has a reward-processing basis; it is not laziness.
 
+Two limits. Interest shapes output, but nothing here shows that dopamine is released *only* for interesting things, as [[resources/innate-adhd-essay-checked|one popular essay]] claims. And Morsink et al. (2022) point out that ADHD research has given *"little attention for the broader definition of motivation, that is, internal motives"*, such as interest and autonomy, so the reward account is not yet complete.
+
 ## Where this leaves the personal case
 
 - **It reframes the self-blame.** "I'm just unmotivated / lazy / undisciplined" is the moral reading of what §1–3 describe as a reward-processing difference. Contingency-dependent output — brilliant under deadline, stalled without one — is a signature of the pattern, not a character verdict.
@@ -33,4 +35,5 @@ Put together, these say the ADHD performance gap is not a fixed inability but a 
 
 - Luman, M., Oosterlaan, J., & Sergeant, J. A. (2005). The impact of reinforcement contingencies on AD/HD: a review and theoretical appraisal. *Clinical Psychology Review, 25*(2), 183–213. doi:10.1016/j.cpr.2004.11.001
 - Morsink, S., Sonuga-Barke, E., Mies, G., et al. (2017). What motivates individuals with ADHD? A qualitative analysis from the adolescent's point of view. *European Child & Adolescent Psychiatry, 26*(8), 923–932. doi:10.1007/s00787-017-0961-7
+- Morsink, S., et al. (2022). Studying Motivation in ADHD: The Role of Internal Motives and the Relevance of Self Determination Theory. *Journal of Attention Disorders, 26*(8), 1139–1158. doi:10.1177/10870547211050948
 - Volkow, N. D., Wang, G. J., Newcorn, J. H., et al. (2011). Motivation deficit in ADHD is associated with dysfunction of the dopamine reward pathway. *Molecular Psychiatry, 16*(11), 1147–1154. doi:10.1038/mp.2010.97

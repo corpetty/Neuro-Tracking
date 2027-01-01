@@ -33,6 +33,7 @@ But the honest caveats are large. Ashinoff & Abu-Akel (2021) — the critical re
 
 **Update, 2026-12-15.** The clinician's diagnosis describes the QbTest attention result as a *"borderline hyperfocus pattern"*, and the interview records hyperfocus on topics of interest. The QbTest observer, however, marked the test as boring, difficult and tiring. That fits the absorption described in §1 for interesting topics, but it is a poor fit for a monotonous test. See the [[about-me/sessions/2026-12-15-evaluation|evaluation]].
 
+A popular essay puts this more strongly, as "an abundance of attention" in ADHD. That overstates the evidence in §3; see [[resources/innate-adhd-essay-checked|the essay, checked]].
 
 ## References
 
